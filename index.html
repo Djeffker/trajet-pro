@@ -37,12 +37,12 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 @media(max-width:600px){.shift{gap:7px}.shift label{font-size:12px;line-height:1.3}.shift input{padding:6px 4px;font-size:16px}.shift input::-webkit-calendar-picker-indicator{width:13px;margin:0;padding:0}.shift p{font-size:12px}.job{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.job input,.job select{font-size:15px}.hero{padding-block:12px}.right:not(.full) .map-wrap{height:calc(100dvh - 325px)}.pageHeading{padding-block:10px}.workspace #sharebox{margin-top:0}}@media(max-width:355px){.shift{grid-template-columns:1fr 1fr}.shift label:last-of-type{grid-column:1/-1}.job{display:block}}
 #raz{color:var(--danger);padding:6px 9px;border:1px solid var(--rule);white-space:nowrap;font-size:13px;background:var(--paper)}#raz .icon{width:16px;height:16px}.hero .nameRow{flex:1 1 140px;min-width:0}.hero .stats:not(:empty){width:100%;flex-basis:100%}.hero .stats:empty{display:none}@media(max-width:500px){.hero .nameRow input{font-size:21px}.hero{gap:7px}.hero .nameRow{gap:0}#raz{padding:5px 7px}} .mapsChoice{padding:14px 0;border-top:1px solid var(--rule)}.mapsChoice select{margin:6px 0}.mapsChoice p{margin:0}#links .mapLaunch{display:flex;width:100%;margin:12px 0;padding:13px;font-size:15px;text-align:center;background:var(--action);color:white}</style></head><body><main class="app"><header class="mast"><div class="top">
 <div id="returnBar" hidden><button class="button" aria-label="Retour" id="returnView">Retour</button></div>
-<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.3</small></div>
+<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.3.1</small></div>
 <nav class="dock" aria-label="Navigation principale"><button id="editor" class="current"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Étapes</button><button id="toMap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Carte</button><button id="plan"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>Planning</button><button id="gps"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Liens GPS</button></nav>
 <button id="save" class="button">Enregistrer</button><button id="library" aria-label="Mes tournées" title="Mes tournées"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 5h7l2 3h9v12H3z"/></svg><span>Mes tournées</span></button><button id="options" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="workspace"><p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
 <div id="notice" role="status"></div>
-<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.3</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
+<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.3.1</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
 <label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>
@@ -324,6 +324,7 @@ $('insertStart').onclick=()=>{
  }
  focusStart()
 }
+function interventionLabel(s){return s.type==='Chargement'?'Chargement/Déchargement':(s.type||'Livraison')}
 function delivery(s){return typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)?s.date.split('-').reverse().join('/') : ''}
 function render(expand=-1){
  departureTime();$('orderInfo').textContent=''
@@ -334,9 +335,9 @@ function render(expand=-1){
  let title=document.createElement('summary');fold.append(title);$('stops').append(fold)
  function caption(){
  const name=s.label?.trim()
- title.textContent=name&&s.p?name:(!i?'Départ':s.type||'Livraison')
+ title.textContent=name&&s.p?name:(!i?'Départ':interventionLabel(s))
  let sub=document.createElement('span')
- sub.textContent=!i?'Départ':(s.type||'Livraison')+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':'')+(delivery(s)?' · '+delivery(s):'')
+ sub.textContent=!i?'Départ':(interventionLabel(s))+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':'')+(delivery(s)?' · '+delivery(s):'')
  title.append(sub)
  }
  caption()
@@ -375,10 +376,10 @@ function render(expand=-1){
  input.type='search';input.enterKeyHint='search'
   if(i){
  let job=document.createElement('div');job.className='job'
- job.innerHTML='<label>Intervention<select><option>Livraison</option><option>Grue</option><option>Chargement</option><option>Pause</option><option>Retour dépôt</option></select></label><label>Durée en min<input type="number" min="0" max="1440" step="1"></label><label>Date de livraison<input class="deliveryDate" type="date"></label><label>Note de livraison<input maxlength="240" placeholder="Portail, accès, matériaux…"></label>'
+ job.innerHTML='<label>Intervention<select><option>Livraison</option><option>Grue</option><option value="Chargement">Chargement/Déchargement</option><option>Pause</option><option>Retour dépôt</option></select></label><label>Durée en min<input type="number" min="0" max="1440" step="1"></label><label>Date de livraison<input class="deliveryDate" type="date"></label><label>Note de livraison<input maxlength="240" placeholder="Portail, accès, matériaux…"></label>'
  let more=document.createElement('details');more.className='serviceMore';more.open=i===expand||!s.p
  let jobTitle=document.createElement('summary');jobTitle.className='jobSummary'
- function jobText(){jobTitle.textContent=(s.type||'Livraison')+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':'')+(s.note?' · Note':'')}
+ function jobText(){jobTitle.textContent=(interventionLabel(s))+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':'')+(s.note?' · Note':'')}
  jobText();more.append(jobTitle,job);box.append(more)
  let [type,minutes,date,note]=job.querySelectorAll('select,input')
  date.value=s.date||'';date.onchange=()=>{forgetOrder();s.date=date.value;caption();jobText();refresh()}
@@ -656,7 +657,7 @@ function sheet(){
 
  stops.slice(1).forEach((s,i)=>{
  let l=legs[i];line('\n'+(i+2)+' · '+s.label,'h3')
- line((l?l.schedule+' · '+km(l.distance)+' · ':(delivery(s)?delivery(s)+' · ':''))+(s.type||'Livraison')+' · '+(s.minutes||0)+' min')
+ line((l?l.schedule+' · '+km(l.distance)+' · ':(delivery(s)?delivery(s)+' · ':''))+(interventionLabel(s))+' · '+(s.minutes||0)+' min')
  if(l&&enabled())line('À l’arrivée · '+margin(window.dayPlan.schedule[i].drive).label)
  if(s.note)line(s.note)
  url('Waze',waze(s));if(mapsMode==='individual')url('Google Maps',direct(s))
@@ -707,7 +708,7 @@ function simulate(times,stops,start,prep,pl,transport,split){
  times.forEach((t,i)=>{
   let s=stops[i+1]
   work.push({n:t,kind:'Route',i})
-  task(+s.minutes||0,s.type||'Livraison',i)
+  task(+s.minutes||0,interventionLabel(s),i)
   task(+s.rest||0,'Pause',i)
  })
  const total=work.reduce((a,x)=>a+(x.kind==='Pause'?0:x.n),0)
@@ -815,7 +816,7 @@ function show(){let times=[],nodes=[],elapsedMs=0;
  legs.forEach((l,i)=>{
  let x=schedule[i],s=stops[i+1];l.schedule=(delivery(s)?'Livraison prévue le '+delivery(s)+' · ':'')+'Arrivée '+clock(x.arrival)+(x.end>x.arrival?' · Fin '+clock(x.end):'')
  if(enabled())nodes[i].after(gauge(x.drive,'À l’arrivée'))
- nodes[i].textContent=l.schedule+' · '+(s.type||'Livraison')+' '+(s.minutes||0)+' min'+(s.note?' · '+s.note:'')
+ nodes[i].textContent=l.schedule+' · '+(interventionLabel(s))+' '+(s.minutes||0)+' min'+(s.note?' · '+s.note:'')
  })
  for(let e of events){let p=document.createElement('div');p.className=e.limit?'driveGauge red':'pauseCard'+(e.manual?' manual':'');p.textContent=e.label
  if(e.i<0)$('total').append(p);else nodes[e.i].before(p)}
