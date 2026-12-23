@@ -53,7 +53,7 @@ body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.la
 .destination{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;margin-bottom:9px;font:15px system-ui;cursor:pointer}
 .destination small{display:block;margin-top:4px;line-height:1.45}
 .destination:hover,.destination:focus-visible{outline:2px solid var(--green)}
-#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7</small></div></div><button class="button" id="save">Enregistrer</button></header>
+#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7.1</small></div></div><button class="button" id="save">Enregistrer</button></header>
 <div id="appbar"><select id="theme" aria-label="Apparence"><option value="auto">◐ Automatique</option><option value="light">☀ Clair</option><option value="dark">☾ Sombre</option></select><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Mettre à jour</button></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
@@ -242,8 +242,20 @@ function notify(t,bad=false){$('notice').textContent=t;$('notice').className=bad
 function invalidate(all=true){$('sharebox').hidden=true;if(all){$('summary').replaceChildren();$('next').textContent='';$('plan').hidden=true};dirty=true;$('save').textContent='Enregistrer';notify('')}
 function refresh(){invalidate();if(legs.length)show()}
 function read(){return JSON.parse(localStorage.getItem(key)||'{"items":[]}')}
-function snapshot(){return JSON.parse(JSON.stringify({version:5,settings:settings(),name:$('name').value.trim()||'Ma tournée',start:$('start').value||'07:00',vehicle:$('vehicle').value,speed:$('speed').value,stops,legs:legs.map(l=>({duration:l.duration,distance:l.distance,annotation:{distance:l.annotation.distance,duration:l.annotation.duration},steps:l.steps.map(s=>({mode:s.mode,name:s.name,ref:s.ref,distance:s.distance,geometry:s.geometry,intersections:s.intersections?.filter(x=>x.classes?.includes('motorway')).map(()=>({classes:['motorway']}))}))}))}))}
+function roadMode(value){
+ return (typeof value==='number'||typeof value==='string')&&/^[0-5]$/.test(String(value))?Number(value):0
+}
+function migrateRoute(trip){
+ if(Array.isArray(trip?.legs))for(const leg of trip.legs){
+  if(Array.isArray(leg?.steps))for(const step of leg.steps){
+   if(step&&typeof step==='object')step.mode=roadMode(step.mode)
+  }
+ }
+ return trip
+}
+function snapshot(){return JSON.parse(JSON.stringify({version:5,settings:settings(),name:$('name').value.trim()||'Ma tournée',start:$('start').value||'07:00',vehicle:$('vehicle').value,speed:$('speed').value,stops,legs:legs.map(l=>({duration:l.duration,distance:l.distance,annotation:{distance:l.annotation.distance,duration:l.annotation.duration},steps:l.steps.map(s=>({mode:roadMode(s.mode),name:s.name,ref:s.ref,distance:s.distance,geometry:s.geometry,intersections:s.intersections?.filter(x=>x.classes?.includes('motorway')).map(()=>({classes:['motorway']}))}))}))}))}
 function apply(d,id=''){
+ migrateRoute(d)
  reset();$('manage').open=false;active=id;for(let [k,v] of Object.entries(defaults))$(k).value=d.settings?.[k]??v;stops=d.stops.map(s=>typeof s==='string'?{label:s}:s)
  $('name').value=d.name||'Ma tournée';$('start').value=d.start||'07:00';$('vehicle').value=d.vehicle||'rigid';$('speed').value=d.speed||'auto'
  legs=(d.legs||[]).map(l=>({...l,points:l.steps.flatMap(s=>s.geometry.coordinates)}))
@@ -313,7 +325,7 @@ $('archive').onclick=async()=>{
  try{
  const db=read()
  if(!db.items.length)return report('Aucune tournée enregistrée dans l’application.',true)
- const data={format:'trajet-pro-archive',version:1,created:new Date().toISOString(),items:db.items,last:db.last}
+ const data={format:'trajet-pro-archive',version:1,created:new Date().toISOString(),items:db.items.map(migrateRoute),last:db.last}
  const res=await saveFile(asFile(data,'Trajet-Pro-'+data.created.slice(0,10)+'.json'))
  report(db.items.length+' tournée(s) enregistrée(s) dans l’application. '+res.message+(dirty?' Les modifications en cours ne sont pas incluses.':''))
  }catch{report('Sauvegarde complète impossible. Vérifie le stockage disponible.',true)}
@@ -347,7 +359,7 @@ function validTrip(d){
 function fingerprint({id,when,...trip}){return JSON.stringify(trip)}
 function restoreAll(data){
  if(data.version!==1||!Array.isArray(data.items)||!data.items.length||!data.items.every(validTrip))throw Error()
- let db=read(),known=new Set(db.items.map(fingerprint)),added=[]
+ let db=read(),known=new Set(db.items.map(migrateRoute).map(fingerprint)),added=[]
  for(let d of data.items){
  let sig=fingerprint(d)
  if(known.has(sig))continue
@@ -364,16 +376,35 @@ function restoreAll(data){
  $('manage').open=true;shelf();report(added.length+' tournée(s) ajoutée(s).')
 }
 async function openData(file,archiveOnly){
- try{
- const d=JSON.parse(await file.text())
- if(d?.format==='trajet-pro-archive')return restoreAll(d)
- if(!validTrip(d))throw Error()
+ let raw,d
+ try{raw=(await file.text()).replace(/^\uFEFF/,'').trim()}
+ catch{return report('Lecture impossible. Télécharge le fichier Drive sur ton téléphone puis ouvre la copie dans Téléchargements.',true)}
+ if(!raw)return report('Le fichier est vide. Vérifie sa taille dans Drive ou essaie une autre sauvegarde.',true)
+ try{d=JSON.parse(raw)}
+ catch{return report('Le contenu ne forme pas un JSON complet. Vérifie que tu as choisi la sauvegarde .json et non la feuille de route.',true)}
+ if(d?.format==='trajet-pro-archive'){
+  try{
+   if(Array.isArray(d.items))d.items.forEach(migrateRoute)
+   return restoreAll(d)
+  }catch{return report('Restauration impossible. Vérifie le format de la sauvegarde complète et l’accès au stockage local.',true)}
+ }
+ if(![4,5].includes(d?.version)||!Array.isArray(d?.stops))return report('Ce JSON ne correspond pas à une tournée Trajet Pro reconnue.',true)
+ migrateRoute(d)
+ let valid=false
+ try{valid=validTrip(d)}catch{}
+ if(!valid){
+  const reduced={...d,legs:[]}
+  let recover=false
+  try{recover=validTrip(reduced)}catch{}
+  if(!recover)return report('Les étapes ou les réglages de cette tournée sont incomplets. Garde le fichier original pour le diagnostic.',true)
+  if(!confirm('Le tracé enregistré est incomplet. Récupérer les étapes et les réglages sans le tracé ? Tu pourras recalculer la tournée.'))return
+  d=reduced
+ }
  if(archiveOnly)return report('Ce fichier contient une seule tournée. Utilise « Ouvrir un fichier ».',true)
  if(!safe())return
  let previous=snapshot(),id=active,changed=dirty
- try{apply(d);dirty=true;report('Tournée ouverte. Choisis Enregistrer pour la conserver dans l’application.')}
- catch(e){apply(previous,id);dirty=changed;throw e}
- }catch{report('Fichier illisible ou incompatible. Choisis un fichier JSON créé par Trajet Pro.',true)}
+ try{apply(d);dirty=true;report(valid?'Tournée ouverte · '+d.name+' · '+d.stops.length+' étapes.':'Étapes récupérées. Relance le calcul pour obtenir le tracé.')}
+ catch{apply(previous,id);dirty=changed;report('Le fichier est lisible, mais la tournée ne peut pas être affichée. Conserve le fichier original.',true)}
 }
 async function chooseFile(archiveOnly){
  if(typeof window.showOpenFilePicker==='function'){
@@ -504,7 +535,7 @@ function show(){let times=[],nodes=[];
  let count=Math.max(0,step.geometry.coordinates.length-1)
  if(!count)continue
  let motorway=step.intersections?.some(x=>x.classes?.includes('motorway'))||/^A\s*\d+/i.test(step.ref||'')
- let kind=Number(step.mode)||(motorway?2:0)
+ let kind=roadMode(step.mode)||(motorway?2:0)
  for(let k=0;k<count&&offset<l.annotation.distance.length;k++)add(offset++,kind)
  rows.push([step,kind])
  }
@@ -522,7 +553,7 @@ function show(){let times=[],nodes=[];
  let label=document.createElement('label')
  label.textContent=([step.ref,step.name].filter(Boolean).join(' ')||'Voie sans nom')+' · '+km(step.distance)+' · plafond '+Math.min(max,caps[kind])+' km/h'
  let sel=document.createElement('select')
- types.forEach((name,j)=>sel.add(new Option(name,j)));sel.value=step.mode||0
+ types.forEach((name,j)=>sel.add(new Option(name,j)));sel.value=roadMode(step.mode)
  sel.onchange=()=>{invalidate(false);step.mode=+sel.value;l.open=true;let y=window.scrollY;show();window.scrollTo(0,y)}
  label.append(sel);details.append(label)
  }
@@ -557,7 +588,7 @@ $('go').onclick=async()=>{
  try{
  let data=await get('https://router.project-osrm.org/route/v1/driving/'+stops.map(s=>s.p.join(',')).join(';')+'?steps=true&geometries=geojson&overview=false&annotations=distance,duration')
  if(id!==revision)return
- legs=data.routes[0].legs.map(l=>({...l,points:l.steps.flatMap(s=>s.geometry.coordinates)}))
+ legs=data.routes[0].legs.map(l=>({...l,steps:l.steps.map(step=>({...step,mode:0})),points:l.steps.flatMap(s=>s.geometry.coordinates)}))
  show();fit();$('msg').textContent='';$('panel').scrollIntoView({block:'start',behavior:'smooth'})
  }catch{if(id===revision){reset();$('msg').textContent='Trajet indisponible. Vérifie les points sur la carte et réessaie.'}}
 }
