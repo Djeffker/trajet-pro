@@ -46,12 +46,31 @@ body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.la
 .night .divider{background:var(--line)}.night .fold[open]>summary,.night #shelf .tools{border-color:var(--line)}
 .night input::placeholder{color:#a7bac0}
 .night .leg{border-left-color:var(--c)}
-</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V6</small></div></div><button class="button" id="save">Enregistrer</button></header>
+.files{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.files .button{padding:10px 5px;font-size:13px}
+#saveMenu{width:min(420px,94vw);padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink);max-height:90dvh;overflow:auto}
+#saveMenu::backdrop{background:#051f28a8;backdrop-filter:blur(3px)}
+#saveTitle{margin:0;font:700 21px system-ui}#tripTitle{overflow-wrap:anywhere}
+.destination{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;margin-bottom:9px;font:15px system-ui;cursor:pointer}
+.destination small{display:block;margin-top:4px;line-height:1.45}
+.destination:hover,.destination:focus-visible{outline:2px solid var(--green)}
+#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7</small></div></div><button class="button" id="save">Enregistrer</button></header>
 <div id="appbar"><select id="theme" aria-label="Apparence"><option value="auto">◐ Automatique</option><option value="light">☀ Clair</option><option value="dark">☾ Sombre</option></select><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Mettre à jour</button></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
 <div id="notice" role="status"></div>
-<details class="fold" id="manage"><summary>Mes tournées et sauvegardes</summary><div class="tools"><button id="list" class="button ghost small">Ouvrir</button><button id="new" class="button ghost small">＋ Nouvelle</button><button class="button ghost small" id="backup">Exporter</button><button class="button ghost small" id="import">Importer</button><input hidden type="file" id="file" accept=".json,application/json"></div><div id="shelf" hidden></div></details>
+<details class="fold" id="manage"><summary>Mes tournées et sauvegardes</summary>
+<div class="tools"><button id="list" class="button secondary small">Mes tournées</button><button id="new" class="button ghost small">＋ Nouvelle</button></div><div id="shelf" hidden></div>
+<div class="files"><button id="import" class="button ghost">Ouvrir un fichier</button><button id="shareTrip" class="button ghost">Partager la tournée</button></div>
+<p class="hint">Le fichier JSON contient les adresses, les notes, les réglages et le tracé calculé. Ton collègue peut l’ouvrir dans Trajet Pro.</p>
+<details><summary>Changer de téléphone</summary><p class="hint">Enregistre d’abord la tournée en cours dans l’application. Transfère ensuite la sauvegarde complète sur le nouveau téléphone et restaure-la ici. Les tournées existantes sont conservées.</p>
+<div class="tools"><button class="button secondary small" id="archive">Tout sauvegarder</button><button class="button ghost small" id="restore">Tout restaurer</button></div></details>
+<input hidden type="file" id="file" accept=".json,application/json"></details>
+<dialog id="saveMenu" aria-labelledby="saveTitle"><div class="top"><h2 id="saveTitle">Enregistrer</h2><button class="button ghost" id="dismiss" aria-label="Fermer">✕</button></div>
+<p id="tripTitle"></p>
+<button class="destination" id="both"><strong>Application + fichier</strong><small>Garder la tournée ici et une copie sur le téléphone</small></button>
+<button class="destination" id="local"><strong>Dans l’application</strong><small>Retrouver la tournée dans ce navigateur</small></button>
+<button class="destination" id="external"><strong>Dans un fichier</strong><small>Choisir le nom et l’emplacement si disponibles</small></button>
+<p class="hint" id="pickerHelp"></p></dialog>
 <section class="hero"><svg viewBox="0 0 140 110" fill="none" stroke="#baf67c" stroke-width="3"><path d="M150 80H74Q45 80 66 57L90 32Q110 9 80 9H34" stroke-dasharray="6 5"/><circle cx="64" cy="76" r="7" fill="#102f36"/><path d="M101 56Q69 19 101 15Q132 19 101 56Z" fill="#baf67c"/><circle cx="101" cy="30" r="5" fill="#102f36"/></svg>
 <label for="name">NOM DE LA TOURNÉE</label><input id="name" maxlength="80" value="Ma tournée">
 <div class="tools"><div><label for="start">Début de service</label><input id="start" type="time" value="07:00"></div><button class="button small" id="gps">Liens GPS ↗</button><button class="button ghost small" id="plan" hidden>Planning</button></div><div class="stats" id="summary"></div><div id="next"></div></section>
@@ -232,13 +251,72 @@ function apply(d,id=''){
 }
 function safe(){return !dirty||confirm('Quitter la tournée sans enregistrer les changements ?')}
 function write(db){let raw=JSON.stringify(db);localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error()}
-$('save').onclick=()=>{
- try{
- let db=read(),d=snapshot(),old=db.items.find(v=>v.id===active)
+const jsonType={description:'Tournée Trajet Pro',accept:{'application/json':['.json']}}
+const folderId='trajet-pro-json'
+const filename=s=>(s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').trim().slice(0,100)||'Tournee')+'.json'
+function report(text,error=false){notify(text,error);$('notice').scrollIntoView({block:'nearest'})}
+function saveLocal(d){
+ let db=read(),old=db.items.find(v=>v.id===active)
  let id=old&&old.name===d.name?active:Date.now()+'-'+Math.random()
- db.items=[{...d,id,when:new Date().toLocaleString('fr-FR')},...db.items.filter(x=>x.id!==id)];db.last=id;write(db)
- active=id;dirty=false;$('save').textContent='✓ Enregistrée';notify('« '+d.name+' » enregistrée sur ce navigateur · '+db.items.length+' tournée(s).');$('shelf').hidden=true
- }catch{notify('Stockage local indisponible ou plein. Appuie sur Exporter pour garder une copie JSON.',true);$('save').textContent='Réessayer'}
+ db.items=[{...d,id,when:new Date().toLocaleString('fr-FR')},...db.items.filter(x=>x.id!==id)]
+ db.last=id;write(db);active=id;$('shelf').hidden=true
+}
+function asFile(d,name){return new File([JSON.stringify(d)],name,{type:'application/json'})}
+function offerDownload(f){
+ const url=URL.createObjectURL(f),a=document.createElement('a')
+ a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+async function saveFile(f){
+ if(typeof window.showSaveFilePicker==='function'){
+ let handle
+ try{handle=await window.showSaveFilePicker({id:folderId,suggestedName:f.name,types:[jsonType]})}
+ catch(e){if(e.name==='AbortError')return {message:'Choix du fichier annulé.'}}
+ if(handle){
+ let stream=await handle.createWritable()
+ try{await stream.write(f);await stream.close()}catch(e){try{await stream.abort()}catch{}throw e}
+ return {ok:true,message:'Fichier enregistré · '+handle.name}
+ }
+ }
+ offerDownload(f)
+ return {download:true,message:'Téléchargement demandé · '+f.name+'. Vérifie sa présence dans tes fichiers.'}
+}
+const menu=$('saveMenu')
+$('dismiss').onclick=()=>menu.close()
+$('save').onclick=()=>{
+ $('tripTitle').textContent=($('name').value.trim()||'Ma tournée')+' · '+stops.length+' étapes'
+ $('pickerHelp').textContent=typeof window.showSaveFilePicker==='function'?'Le navigateur peut retenir le dernier dossier choisi.':'Ce navigateur gère le dossier dans ses paramètres de téléchargement.'
+ menu.showModal()
+}
+for(const mode of ['both','local','external'])$(mode).onclick=async()=>{
+ menu.close()
+ const d=snapshot(),messages=[]
+ let saved=false,problem=false
+ if(mode!=='external'){
+ try{saveLocal(d);saved=true;messages.push('« '+d.name+' » enregistrée dans l’application.')}
+ catch{problem=true;messages.push('Stockage local plein ou inaccessible.')}
+ }
+ if(mode!=='local'){
+ try{let r=await saveFile(asFile(d,filename(d.name)));messages.push(r.message);saved||=!!r.ok;problem||=!r.ok&&!r.download}
+ catch{problem=true;messages.push('Écriture du fichier impossible. Choisis un autre emplacement.')}
+ }
+ if(saved&&JSON.stringify(snapshot())===JSON.stringify(d)){dirty=false;$('save').textContent='✓ Enregistrée'}
+ report(messages.join(' '),problem)
+}
+$('shareTrip').onclick=async()=>{
+ const d=snapshot(),f=asFile(d,filename(d.name))
+ try{
+ if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+ }catch(e){if(e.name==='AbortError')return}
+ offerDownload(f);report('Partage direct indisponible. Joins le fichier '+f.name+' depuis tes téléchargements.')
+}
+$('archive').onclick=async()=>{
+ try{
+ const db=read()
+ if(!db.items.length)return report('Aucune tournée enregistrée dans l’application.',true)
+ const data={format:'trajet-pro-archive',version:1,created:new Date().toISOString(),items:db.items,last:db.last}
+ const res=await saveFile(asFile(data,'Trajet-Pro-'+data.created.slice(0,10)+'.json'))
+ report(db.items.length+' tournée(s) enregistrée(s) dans l’application. '+res.message+(dirty?' Les modifications en cours ne sont pas incluses.':''))
+ }catch{report('Sauvegarde complète impossible. Vérifie le stockage disponible.',true)}
 }
 $('new').onclick=()=>{if(safe())apply({stops:[{},{}],vehicle:$('vehicle').value,speed:$('speed').value})}
 function shelf(){
@@ -249,22 +327,67 @@ function shelf(){
  button(row,d.name+' · '+d.stops.length+' étapes · '+d.when,()=>{if(safe()){apply(d,d.id);notify('Tournée chargée.')}},'button secondary small')
  button(row,'Supprimer',()=>{if(!confirm('Supprimer « '+d.name+' » ?'))return
  try{let current=read();current.items=current.items.filter(x=>x.id!==d.id);if(current.last===d.id)current.last=current.items[0]?.id;write(current);if(active===d.id){active='';invalidate(false)}shelf()}catch{notify('Suppression impossible.',true)}},'button ghost small')
- }}catch{el.textContent='Stockage inaccessible. Utilise Importer et Exporter.'}
+ }}catch{el.textContent='Stockage inaccessible. Utilise Ouvrir un fichier et Enregistrer dans un fichier.'}
 }
 $('list').onclick=()=>{if($('shelf').hidden)shelf();else $('shelf').hidden=true}
 function download(data,type,ext){
  let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=($('name').value.replace(/[^\wÀ-ÿ -]/g,'_')||'Tournee')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
-$('backup').onclick=()=>download(JSON.stringify(snapshot()),'application/json','.json')
-$('import').onclick=()=>$('file').click()
-$('file').onchange=async e=>{
- let file=e.target.files[0];if(!file)return
- let prev=snapshot(),id=active,changed=dirty
- try{let d=JSON.parse(await file.text())
- if(![4,5].includes(d.version)||!Array.isArray(d.stops)||d.stops.length<2||d.stops.some(s=>s.p&&(!Array.isArray(s.p)||s.p.length!==2||!s.p.every(Number.isFinite)))||!Array.isArray(d.legs)||d.legs.length&&d.legs.length!==d.stops.length-1)throw Error()
- if(safe()){apply(d);dirty=true;notify('Copie importée. Enregistre-la pour la garder ici.')}
- }catch{apply(prev,id);dirty=changed;notify('Fichier invalide. Choisis une sauvegarde JSON de Trajet Pro V4 ou V5.',true)}finally{e.target.value=''}
+function validTrip(d){
+ const num=(n,max=1e9)=>Number.isFinite(n)&&n>=0&&n<=max
+ const point=p=>Array.isArray(p)&&p.length>=2&&num(Math.abs(p[0]),180)&&num(Math.abs(p[1]),85.06)&&p.every(Number.isFinite)
+ const str=s=>s==null||typeof s==='string'
+ const mins=m=>m==null||num(m,1440)
+ if(!d||![4,5].includes(d.version)||typeof d.name!=='string'||!d.name.trim()||!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)||!['vl','pl1','pl2','rigid','semi'].includes(d.vehicle)||!['auto','60','70','80','85','90','100','110','120','130'].includes(String(d.speed)))return false
+ if(d.settings&&(!num(+d.settings.prep,1440)||!['transport','general'].includes(d.settings.regime)||!['auto','yes','no'].includes(d.settings.rse)||!['split','one'].includes(d.settings.strategy)))return false
+ if(!Array.isArray(d.stops)||d.stops.length<2||!Array.isArray(d.legs)||d.legs.length&&d.legs.length!==d.stops.length-1)return false
+ if(!d.stops.every(s=>s&&typeof s==='object'&&str(s.label)&&str(s.note)&&str(s.type)&&mins(s.minutes)&&mins(s.rest)&&(s.p==null?!d.legs.length:point(s.p))))return false
+ return d.legs.every(l=>num(l.duration,2592000)&&num(l.distance)&&Array.isArray(l.annotation.distance)&&Array.isArray(l.annotation.duration)&&l.annotation.distance.length===l.annotation.duration.length&&l.annotation.distance.every(x=>num(x,1e7))&&l.annotation.duration.every(x=>num(x))&&Array.isArray(l.steps)&&l.steps.length&&l.steps.every(s=>str(s.name)&&str(s.ref)&&num(s.distance)&&(!s.mode||['1','2','3','4','5','0'].includes(String(s.mode)))&&Array.isArray(s.geometry.coordinates)&&s.geometry.coordinates.length&&s.geometry.coordinates.every(point)&&(!s.intersections||Array.isArray(s.intersections)&&s.intersections.every(x=>x&&(!x.classes||Array.isArray(x.classes))))))
 }
+function fingerprint({id,when,...trip}){return JSON.stringify(trip)}
+function restoreAll(data){
+ if(data.version!==1||!Array.isArray(data.items)||!data.items.length||!data.items.every(validTrip))throw Error()
+ let db=read(),known=new Set(db.items.map(fingerprint)),added=[]
+ for(let d of data.items){
+ let sig=fingerprint(d)
+ if(known.has(sig))continue
+ known.add(sig)
+ added.push({...d,id:crypto.randomUUID(),when:typeof d.when==='string'?d.when:new Date().toLocaleString('fr-FR')})
+ }
+ let info=added.length+' tournée(s) à ajouter · '+(data.items.length-added.length)+' doublon(s) ignoré(s).'
+ if(!added.length)return report(info)
+ if(!confirm(info+' Les tournées actuelles seront conservées. Restaurer ?'))return
+ try{
+ db.items=[...added,...db.items];if(!db.last)db.last=added[0].id
+ write(db)
+ }catch{return report('Restauration impossible. Espace insuffisant ou stockage bloqué. Les tournées existantes sont conservées.',true)}
+ $('manage').open=true;shelf();report(added.length+' tournée(s) ajoutée(s).')
+}
+async function openData(file,archiveOnly){
+ try{
+ const d=JSON.parse(await file.text())
+ if(d?.format==='trajet-pro-archive')return restoreAll(d)
+ if(!validTrip(d))throw Error()
+ if(archiveOnly)return report('Ce fichier contient une seule tournée. Utilise « Ouvrir un fichier ».',true)
+ if(!safe())return
+ let previous=snapshot(),id=active,changed=dirty
+ try{apply(d);dirty=true;report('Tournée ouverte. Choisis Enregistrer pour la conserver dans l’application.')}
+ catch(e){apply(previous,id);dirty=changed;throw e}
+ }catch{report('Fichier illisible ou incompatible. Choisis un fichier JSON créé par Trajet Pro.',true)}
+}
+async function chooseFile(archiveOnly){
+ if(typeof window.showOpenFilePicker==='function'){
+ try{
+ const [h]=await window.showOpenFilePicker({id:folderId,types:[jsonType],multiple:false})
+ return await openData(await h.getFile(),archiveOnly)
+ }catch(e){if(e.name==='AbortError')return}
+ }
+ let input=$('file');input.value=''
+ input.onchange=()=>{if(input.files[0])openData(input.files[0],archiveOnly)}
+ input.click()
+}
+$('import').onclick=()=>chooseFile(false)
+$('restore').onclick=()=>chooseFile(true)
 $('name').oninput=()=>invalidate(false);$('start').oninput=refresh
 function begin(){let [h,m]=($('start').value||'07:00').split(':').map(Number);return h*60+m}
 function waze(s){return 'https://waze.com/ul?ll='+encodeURIComponent(coord(s))+'&navigate=yes'}
@@ -441,7 +564,7 @@ $('go').onclick=async()=>{
 render();fit()
 try{let db=read(),last=db.items.find(x=>x.id===db.last)||db.items[0]||JSON.parse(localStorage.getItem('trajetpro'))
  if(last){apply(last,last.id);notify('Dernière tournée restaurée · '+$('name').value)}
-}catch{notify('Stockage local indisponible. Utilise Exporter pour conserver la tournée.',true)}
+}catch{notify('Stockage local indisponible. Choisis Enregistrer puis Dans un fichier.',true)}
 $('theme').value=choice
 function applyAppearance(){paint();draw();if(legs.length)document.querySelectorAll('.leg').forEach((el,i)=>el.style.setProperty('--c',routeColor(i)))}
 $('theme').onchange=()=>{choice=$('theme').value;try{localStorage.setItem('trajetpro-appearance',choice)}catch{}applyAppearance()}
@@ -468,7 +591,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  if(!reg.waiting||!navigator.serviceWorker.controller)return
  $('update').hidden=false
  $('update').onclick=()=>{
- if(dirty){$('save').click();if(dirty)return}
+ if(dirty){notify('Enregistre ta tournée puis appuie à nouveau sur Mettre à jour.');$('save').click();return}
  updating=true
  if(reg.waiting)reg.waiting.postMessage('activate');else location.reload()
  }
