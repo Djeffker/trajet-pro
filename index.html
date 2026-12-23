@@ -53,7 +53,7 @@ body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.la
 .destination{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;margin-bottom:9px;font:15px system-ui;cursor:pointer}
 .destination small{display:block;margin-top:4px;line-height:1.45}
 .destination:hover,.destination:focus-visible{outline:2px solid var(--green)}
-#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.driveGauge{margin:10px 12px;padding:11px 13px;border-left:5px solid;border-radius:9px;line-height:1.45;font-weight:650;font-size:13px}.driveGauge.green{background:#e2f6ec;color:#125b40;border-color:#169562}.driveGauge.amber{background:#fff1d2;color:#854100;border-color:#ec8900}.driveGauge.red{background:#ffe5e5;color:#99242b;border-color:#df3545}.night .driveGauge.green{background:#173e35;color:#a6f1c8}.night .driveGauge.amber{background:#46301b;color:#ffd69a}.night .driveGauge.red{background:#51262e;color:#ffc3c3}.full .driveGauge{display:none}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7.2</small></div></div><button class="button" id="save">Enregistrer</button></header>
+#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.driveGauge{margin:10px 12px;padding:11px 13px;border-left:5px solid;border-radius:9px;line-height:1.45;font-weight:650;font-size:13px}.driveGauge.green{background:#e2f6ec;color:#125b40;border-color:#169562}.driveGauge.amber{background:#fff1d2;color:#854100;border-color:#ec8900}.driveGauge.red{background:#ffe5e5;color:#99242b;border-color:#df3545}.night .driveGauge.green{background:#173e35;color:#a6f1c8}.night .driveGauge.amber{background:#46301b;color:#ffd69a}.night .driveGauge.red{background:#51262e;color:#ffc3c3}.full .driveGauge{display:none}#returnBar{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;z-index:90}#returnView{background:#102f36;color:#fff;box-shadow:0 2px 12px #0004;border:1px solid #8cc9b9;min-height:44px;padding:10px 17px}.app{padding-bottom:85px}body.mapOpen{overflow:hidden}.full .maphead{flex-shrink:0}.full #big{order:-1;background:#c1f680;color:#102f36}.full .maphead small{display:none}.full .maphead .tools{margin:0}.full .maphead{padding:10px}.full .mapfoot{flex-shrink:0}.full #legs{min-height:0}#orderInfo:not(:empty){margin-top:8px}#leaveAt{font-size:14px}#departure{scroll-margin:12px}.stop .remove{margin-left:5px}.startChoice{margin-top:8px}#stops>.fold:first-child{border-left:4px solid #16876d}@media(max-height:500px){.full #total,.full #legs,.full .mapfoot{display:none}.full .maphead{padding:4px 10px}}</style></head><body><main class="app"><div id="returnBar" hidden><button class="button secondary small" id="returnView">← Retour</button></div><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7.3</small></div></div><button class="button" id="save">Enregistrer</button></header>
 <div id="appbar"><select id="theme" aria-label="Apparence"><option value="auto">◐ Automatique</option><option value="light">☀ Clair</option><option value="dark">☾ Sombre</option></select><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Mettre à jour</button></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
@@ -75,13 +75,14 @@ body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.la
 <label for="name">NOM DE LA TOURNÉE</label><input id="name" maxlength="80" value="Ma tournée">
 <div class="tools"><div><label for="start">Début de service</label><input id="start" type="time" value="07:00"></div><button class="button small" id="gps">Liens GPS ↗</button><button class="button ghost small" id="plan" hidden>Planning</button></div><div class="stats" id="summary"></div><div id="next"></div></section>
 <section class="panel" id="sharebox" hidden><h3>Ma feuille de route</h3><div class="hint">Partage les liens dans un message à toi-même ou conserve la fiche HTML dans tes téléchargements. Waze et Maps recalculent sans le profil camion. Les notes sont incluses.</div><div class="tools"><button class="button small" id="send">Partager</button><button class="button ghost small" id="copy">Copier les liens</button><button class="button ghost small" id="sheet">Fiche HTML</button></div><p id="feedback" role="status"></p><textarea id="plain" hidden readonly></textarea><div id="links"></div></section>
-<div class="layout"><section class="panel left"><h2 class="title">Mes étapes</h2><p class="hint">Saisis une adresse, une enseigne avec sa commune ou des coordonnées GPS. Choisis ensuite le résultat qui correspond à la livraison.</p><div id="stops"></div>
+<div class="layout"><section class="panel left"><h2 class="title">Mes étapes</h2><p class="hint">Saisis une adresse, une enseigne avec sa commune ou des coordonnées GPS. Choisis ensuite le résultat qui correspond à la livraison.</p><div id="departure" class="profile"><label for="prep">Travail avant le départ (min)</label><input id="prep" type="number" inputmode="numeric" min="0" max="1440" value="0"><strong id="leaveAt"></strong><p class="hint">Préparation et chargement à partir du début de service. Les pauses éventuelles sont indiquées dans le planning.</p>
+<div class="tools"><button id="insertStart" class="button ghost small">＋ Nouveau départ</button><button id="undoOrder" class="button secondary small" hidden>↶ Annuler</button></div><div class="hint" role="status" id="orderInfo"></div></div><div id="stops"></div>
 <div class="tools"><button class="button secondary small" id="add">＋ Client</button><button class="button ghost small" id="back">↩ Retour au départ</button></div><div class="divider"></div>
 <details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
 <label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>
 <details><summary>Repères de vitesse en France</summary>Utilise le PTAC du véhicule ou le PTRA de l’ensemble. Hors conditions particulières et sous réserve de la signalisation. Pour les marchandises ordinaires, le seuil de 7,5 t ne change pas les vitesses de ce calcul. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028436426">Article R413-8</a></details></div>
 </details><details class="fold"><summary id="ptitle">Service et pauses</summary>
-<div class="profile"><label for="prep">Travail avant de rouler (min)</label><input id="prep" type="number" min="0" max="1440" value="0">
+<div class="profile">
 <label for="regime">Régime de travail à vérifier avec l’employeur</label><select id="regime"><option value="transport">Transport routier · personnel roulant</option><option value="general">Salarié · régime général</option></select>
 <label for="rse">Conduite marchandises · règlement 561/2006</label><select id="rse"><option value="auto">Automatique · PL en France</option><option value="yes">Applicable</option><option value="no">Non applicable</option></select>
 <label for="strategy">Pause de conduite</label><select id="strategy"><option value="one">45 min en une fois</option><option value="split">15 min puis 30 min</option></select>
@@ -164,7 +165,84 @@ $('plus').onclick=()=>{z=Math.min(18,z+1);draw()}
 $('minus').onclick=()=>{z=Math.max(2,z-1);draw()}
 $('retry').onclick=()=>{tiles.clear();draw()}
 $('fit').onclick=()=>{selected=-1;fit()}
-$('big').onclick=()=>{let on=$('panel').classList.toggle('full');$('big').textContent=on?'Réduire':'Agrandir';fit()}
+const views=[]
+let armed=false
+const full=()=>$('panel').classList.contains('full')
+function fullscreen(on){
+ $('panel').classList.toggle('full',on)
+ document.body.classList.toggle('mapOpen',on)
+ $('big').textContent=on?'← Retour':'Agrandir'
+ $('big').setAttribute('aria-expanded',String(on))
+ fit()
+}
+function visibleViews(){
+ while(views.length&&!views.at(-1).valid())views.pop()
+ return views.length>0
+}
+function updateReturn(){
+ $('returnBar').hidden=full()||(!visibleViews()&&scrollY<180)
+ $('returnView').textContent=views.length?'← Retour':'↑ Début de tournée'
+}
+function arm(){
+ if(armed)return
+ try{history.pushState({trajetBack:true},'',location.href);armed=true}catch{}
+}
+function enter(close,valid=()=>true,y=scrollY){
+ views.push({close,valid,y})
+ arm();updateReturn()
+}
+function goBack(){
+ if($('saveMenu').open){$('saveMenu').close();return}
+ if(visibleViews()){
+  const view=views.pop()
+  view.close()
+  window.scrollTo({top:view.y,behavior:'instant'})
+ }else if(full())fullscreen(false)
+ else window.scrollTo({top:0,behavior:'instant'})
+ updateReturn()
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+armed=!!history.state?.trajetBack
+window.addEventListener('popstate',()=>{
+ if(!armed)return
+ armed=false
+ if(visibleViews()||full()||scrollY>=180){
+  goBack()
+  if(visibleViews()||scrollY>=180)arm()
+ }
+})
+window.addEventListener('scroll',updateReturn,{passive:true})
+document.addEventListener('click',e=>{
+ const title=e.target.closest('summary')
+ if(title&&!title.parentElement.open){
+  const fold=title.parentElement
+  enter(()=>fold.open=false,()=>fold.isConnected&&fold.open)
+  requestAnimationFrame(updateReturn)
+ }
+ if(e.target.closest('button,input,select,summary')&&scrollY>180)arm()
+},true)
+$('returnView').onclick=goBack
+document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')updateReturn()},true)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('saveMenu').open&&(full()||visibleViews())){e.preventDefault();goBack()}
+})
+$('big').onclick=()=>{
+ if(full()){
+  while(visibleViews()&&full())goBack()
+  if(full())fullscreen(false)
+ }else{
+  const y=scrollY
+  fullscreen(true)
+  enter(()=>fullscreen(false),full,y)
+ }
+}
+function visit(el){
+ const y=scrollY,version=revision
+ enter(()=>{},()=>el.isConnected&&revision===version,y)
+ el.scrollIntoView({block:'start'})
+ updateReturn()
+}
+
 window.onresize=fit
 function reset(){invalidate();revision++;legs=[];selected=-1;$('legs').replaceChildren();$('total').replaceChildren();$('msg').textContent='';draw()}
 $('clear').onclick=reset
@@ -178,7 +256,52 @@ async function firms(q){
  return d.results.flatMap(r=>(r.matching_etablissements?.length?r.matching_etablissements:[r.siege]).filter(e=>e?.adresse).map(e=>({label:(e.liste_enseignes?.[0]||r.nom_complet)+' · '+e.adresse,address:e.adresse,p:e.longitude&&e.latitude?[+e.longitude,+e.latitude]:null}))).slice(0,12)
 }
 function button(parent,label,fn,cls=''){let el=document.createElement('button');el.className=cls;el.textContent=label;el.onclick=fn;parent.append(el);return el}
+let previousOrder=null
+function rememberOrder(){
+ previousOrder={stops:stops.map(({search,...v})=>({...v})),legs,selected}
+ $('undoOrder').hidden=false
+}
+function forgetOrder(){previousOrder=null;$('undoOrder').hidden=true;$('orderInfo').textContent=''}
+function departureTime(){
+ const minutes=Math.min(1440,Math.max(0,Math.round(Number($('prep').value)||0)))
+ $('leaveAt').textContent='Départ prévu à '+clock(begin()+minutes)
+}
+function focusStart(){
+ const first=$('stops').firstElementChild
+ first.open=true
+ enter(()=>first.open=false,()=>first.isConnected&&first.open)
+ $('departure').scrollIntoView({block:'start'})
+ first.querySelector('input').focus({preventScroll:true})
+}
+function moveFirst(i){
+ const chosen=stops[i]
+ if(!chosen.p){chosen.search();return}
+ if((chosen.minutes||chosen.rest)&&!confirm('Déplacer ce lieu au départ ? Ses durées de livraison et de pause seront exclues du calcul tant qu’il reste au départ. Ajuste le travail avant le départ si nécessaire.'))return
+ rememberOrder()
+ stops.splice(i,1)
+ if(!stops[0].p&&!stops[0].label?.trim())stops.shift()
+ stops.unshift(chosen)
+ if(stops.length<2)stops.push({})
+ reset();render();fit()
+ $('departure').scrollIntoView({block:'start'})
+ $('orderInfo').textContent='Nouveau départ. Vérifie le temps de préparation puis recalcule la tournée.'+((chosen.minutes||chosen.rest)?' Les durées de cette ancienne étape ne sont pas comptées au départ.':'')
+}
+$('undoOrder').onclick=()=>{
+ if(!previousOrder)return
+ const prev=previousOrder
+ reset();stops=prev.stops;legs=prev.legs;selected=prev.selected
+ forgetOrder();render();fit();if(legs.length)show()
+ $('orderInfo').textContent='Ordre précédent rétabli.'
+}
+$('insertStart').onclick=()=>{
+ if(stops[0].label?.trim()||stops[0].p){
+  rememberOrder();stops.unshift({});reset();render();fit()
+ }
+ focusStart()
+}
 function render(){
+ departureTime();$('orderInfo').textContent=''
+ $('insertStart').textContent=stops[0].p||stops[0].label?.trim()?'＋ Nouveau départ':'Saisir le départ'
  $('stops').replaceChildren()
  stops.forEach((s,i)=>{
  let fold=document.createElement('details');fold.className='fold';fold.open=!s.p
@@ -190,8 +313,8 @@ function render(){
  let input=box.querySelector('input'),tools=box.querySelector('.tools'),out=box.querySelector('.choices'),seq=0
  input.value=s.label||'';input.setAttribute('aria-label','Lieu '+(i+1))
  let address=document.createElement('div');address.className='address';if(s.p)address.textContent=s.label;input.after(address)
- input.oninput=()=>{address.textContent='';seq++;s.label=input.value;caption();s.p=null;box.querySelector('.stop-label').textContent=box.querySelector('.stop-label').textContent.replace(' ✓','');out.replaceChildren();reset()}
- function choose(v){s.label=v.label;s.p=v.p;reset();render();fit()}
+ input.oninput=()=>{if(i||!previousOrder||previousOrder.stops.length===stops.length&&previousOrder.stops[0].label===stops[0].label)forgetOrder();address.textContent='';seq++;s.label=input.value;caption();s.p=null;box.querySelector('.stop-label').textContent=box.querySelector('.stop-label').textContent.replace(' ✓','');out.replaceChildren();reset()}
+ function choose(v){if(i)forgetOrder();s.label=v.label;s.p=v.p;reset();render();fit()}
  async function search(mode='all',query=input.value){
  let id=++seq,q=query.trim().replace(/\s+/g,' ')
  if(!q){input.focus();out.textContent='Indique un lieu.';return}
@@ -222,18 +345,25 @@ function render(){
  box.append(job)
  let [type,minutes,note]=job.querySelectorAll('select,input')
  type.value=s.type||'Livraison';minutes.value=s.minutes||0;note.value=s.note||''
- type.onchange=()=>{s.type=type.value;caption();refresh()}
- minutes.oninput=()=>{s.minutes=Math.max(0,Math.min(1440,Math.round(+minutes.value)));caption();refresh()}
+ type.onchange=()=>{forgetOrder();s.type=type.value;caption();refresh()}
+ minutes.oninput=()=>{forgetOrder();s.minutes=Math.max(0,Math.min(1440,Math.round(+minutes.value)));caption();refresh()}
  minutes.onchange=()=>minutes.value=s.minutes
  let rest=document.createElement('label');rest.innerHTML='Pause après intervention (min)<input type="number" min="0" max="1440" placeholder="0">'
- let dur=rest.querySelector('input');dur.value=s.rest||0;dur.oninput=()=>{s.rest=Math.max(0,Math.min(1440,Math.round(+dur.value)));caption();refresh()};dur.onchange=()=>dur.value=s.rest;job.append(rest)
- note.oninput=()=>{s.note=note.value;invalidate(false)}
+ let dur=rest.querySelector('input');dur.value=s.rest||0;dur.oninput=()=>{forgetOrder();s.rest=Math.max(0,Math.min(1440,Math.round(+dur.value)));caption();refresh()};dur.onchange=()=>dur.value=s.rest;job.append(rest)
+ note.oninput=()=>{forgetOrder();s.note=note.value;invalidate(false)}
  }
- if(stops.length>2)button(box,'Supprimer cette étape',()=>{stops.splice(i,1);reset();render();fit()},'remove')
+ if(i)button(box,'Définir comme départ',()=>moveFirst(i),'button secondary small startChoice')
+ if(!i||stops.length>2)button(box,i?'Supprimer cette étape':'Effacer le départ',()=>{
+  rememberOrder()
+  if(!i)stops[0]={}
+  else stops.splice(i,1)
+  reset();render();fit()
+  if(!i)focusStart()
+ },'remove')
  })
 }
-$('add').onclick=()=>{stops.push({});reset();render();$('stops').lastChild.querySelector('input').focus()}
-$('back').onclick=()=>{if(!stops[0].p){stops[0].search();return}stops.push({p:stops[0].p,label:stops[0].label,type:'Retour dépôt'});reset();render();fit()}
+$('add').onclick=()=>{rememberOrder();const y=scrollY;stops.push({});reset();render();const item=$('stops').lastChild;enter(()=>item.open=false,()=>item.isConnected&&item.open,y);item.querySelector('input').focus()}
+$('back').onclick=()=>{if(!stops[0].p){stops[0].search();return}rememberOrder();stops.push({p:stops[0].p,label:stops[0].label,type:'Retour dépôt'});reset();render();fit()}
 for(let n of [60,70,80,85,90,100,110,120,130])$('speed').add(new Option(n,n))
 
 let active='',dirty=false
@@ -243,7 +373,7 @@ const key='trajet-pro-v4',clock=m=>{
 }
 function notify(t,bad=false){$('notice').textContent=t;$('notice').className=bad?'error':''}
 function invalidate(all=true){$('sharebox').hidden=true;if(all){$('summary').replaceChildren();$('next').textContent='';$('plan').hidden=true};dirty=true;$('save').textContent='Enregistrer';notify('')}
-function refresh(){invalidate();if(legs.length)show()}
+function refresh(){departureTime();invalidate();if(legs.length)show()}
 function read(){return JSON.parse(localStorage.getItem(key)||'{"items":[]}')}
 function roadMode(value){
  return (typeof value==='number'||typeof value==='string')&&/^[0-5]$/.test(String(value))?Number(value):0
@@ -259,7 +389,7 @@ function migrateRoute(trip){
 function snapshot(){return JSON.parse(JSON.stringify({version:5,settings:settings(),name:$('name').value.trim()||'Ma tournée',start:$('start').value||'07:00',vehicle:$('vehicle').value,speed:$('speed').value,stops,legs:legs.map(l=>({duration:l.duration,distance:l.distance,annotation:{distance:l.annotation.distance,duration:l.annotation.duration},steps:l.steps.map(s=>({mode:roadMode(s.mode),name:s.name,ref:s.ref,distance:s.distance,geometry:s.geometry,intersections:s.intersections?.filter(x=>x.classes?.includes('motorway')).map(()=>({classes:['motorway']}))}))}))}))}
 function apply(d,id=''){
  migrateRoute(d)
- reset();$('manage').open=false;active=id;for(let [k,v] of Object.entries(defaults))$(k).value=d.settings?.[k]??v;stops=d.stops.map(s=>typeof s==='string'?{label:s}:s)
+ views.length=0;forgetOrder();reset();$('manage').open=false;active=id;for(let [k,v] of Object.entries(defaults))$(k).value=d.settings?.[k]??v;stops=d.stops.map(s=>typeof s==='string'?{label:s}:s)
  $('name').value=d.name||'Ma tournée';$('start').value=d.start||'07:00';$('vehicle').value=d.vehicle||'rigid';$('speed').value=d.speed||'auto'
  legs=(d.legs||[]).map(l=>({...l,points:l.steps.flatMap(s=>s.geometry.coordinates)}))
  render();profile();fit();dirty=false;$('shelf').hidden=true;window.scrollTo(0,0)
@@ -344,7 +474,7 @@ function shelf(){
  try{let current=read();current.items=current.items.filter(x=>x.id!==d.id);if(current.last===d.id)current.last=current.items[0]?.id;write(current);if(active===d.id){active='';invalidate(false)}shelf()}catch{notify('Suppression impossible.',true)}},'button ghost small')
  }}catch{el.textContent='Stockage inaccessible. Utilise Ouvrir un fichier et Enregistrer dans un fichier.'}
 }
-$('list').onclick=()=>{if($('shelf').hidden)shelf();else $('shelf').hidden=true}
+$('list').onclick=()=>{if($('shelf').hidden){shelf();enter(()=>$('shelf').hidden=true,()=>!$('shelf').hidden&&$('manage').open)}else $('shelf').hidden=true}
 function download(data,type,ext){
  let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=($('name').value.replace(/[^\wÀ-ÿ -]/g,'_')||'Tournee')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
@@ -423,6 +553,7 @@ async function chooseFile(archiveOnly){
 $('import').onclick=()=>chooseFile(false)
 $('restore').onclick=()=>chooseFile(true)
 $('name').oninput=()=>invalidate(false);$('start').oninput=refresh
+$('prep').onchange=()=>{$('prep').value=Math.max(0,Math.min(1440,Math.round(+$('prep').value)));refresh()}
 function begin(){let [h,m]=($('start').value||'07:00').split(':').map(Number);return h*60+m}
 function waze(s){return 'https://waze.com/ul?ll='+encodeURIComponent(coord(s))+'&navigate=yes'}
 function direct(s){return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(coord(s))}
@@ -445,9 +576,9 @@ function sheet(){
 }
 $('gps').onclick=()=>{if(!$('sharebox').hidden){$('sharebox').hidden=true;return}
  if(stops.some(s=>!s.p)){notify('Sélectionne les adresses de toutes les étapes pour générer les liens.',true);return}
- sheet();$('sharebox').hidden=false;$('sharebox').scrollIntoView({block:'start'})
+ sheet();$('sharebox').hidden=false;enter(()=>$('sharebox').hidden=true,()=>!$('sharebox').hidden);$('sharebox').scrollIntoView({block:'start'})
 }
-$('plan').onclick=()=>{if(legs.length)$('total').scrollIntoView({block:'start'})}
+$('plan').onclick=()=>{if(legs.length)visit($('total'))}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('plain').value);$('feedback').textContent='Liens copiés. Colle-les dans ton message.'}catch{$('plain').hidden=false;$('plain').select();$('feedback').textContent='Sélectionne le texte puis choisis Copier.'}}
 $('send').onclick=async()=>{try{await navigator.share({text:$('plain').value})}catch(e){if(e.name!=='AbortError')$('copy').click()}}
 $('sheet').onclick=()=>download('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trajet Pro · Feuille de route</title><style>body{font:16px/1.5 system-ui;color:#12383b;max-width:700px;margin:20px auto;padding:16px;overflow-wrap:anywhere}h3{border-top:2px solid #cadeda;padding-top:16px}a{display:inline-block;padding:12px;background:#006555;color:white;border-radius:9px;margin:4px;text-decoration:none}a+a{background:#164a74}</style><body>'+$('links').innerHTML+'</body></html>','text/html','.html')
@@ -569,7 +700,7 @@ function show(){let times=[],nodes=[],elapsedMs=0;
  let t=l.duration+extra;total+=t;dist+=l.distance
  let stop=stops[i+1],minutes=+stop.minutes||0
  times.push(Math.round(total*1000)-elapsedMs);elapsedMs=Math.round(total*1000)
- let b=button($('legs'),(i+1)+' → '+(i+2)+'   ·   '+km(l.distance)+'   ·   '+time(t)+'   ↗',()=>{selected=i;fit();$('panel').scrollIntoView({block:'start'})},'leg')
+ let b=button($('legs'),(i+1)+' → '+(i+2)+'   ·   '+km(l.distance)+'   ·   '+time(t)+'   ↗',()=>{let prev=selected;selected=i;fit();enter(()=>{selected=prev;fit()},()=>selected===i&&legs[i]===l);if(!full())$('panel').scrollIntoView({block:'start'})},'leg')
  b.style.setProperty('--c',routeColor(i))
  let p=document.createElement('p');p.className='address';p.textContent=stops[i].label+' → '+stops[i+1].label;$('legs').append(p)
  let eta=document.createElement('div');eta.className='eta';$('legs').append(eta);nodes.push(eta)
@@ -617,7 +748,7 @@ $('go').onclick=async()=>{
  let data=await get('https://router.project-osrm.org/route/v1/driving/'+stops.map(s=>s.p.join(',')).join(';')+'?steps=true&geometries=geojson&overview=false&annotations=distance,duration')
  if(id!==revision)return
  legs=data.routes[0].legs.map(l=>({...l,steps:l.steps.map(step=>({...step,mode:0})),points:l.steps.flatMap(s=>s.geometry.coordinates)}))
- show();fit();$('msg').textContent='';$('panel').scrollIntoView({block:'start',behavior:'smooth'})
+ show();fit();$('msg').textContent='';visit($('panel'))
  }catch{if(id===revision){reset();$('msg').textContent='Trajet indisponible. Vérifie les points sur la carte et réessaie.'}}
 }
 render();fit()
