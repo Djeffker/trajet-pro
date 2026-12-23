@@ -53,7 +53,7 @@ body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.la
 .destination{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;margin-bottom:9px;font:15px system-ui;cursor:pointer}
 .destination small{display:block;margin-top:4px;line-height:1.45}
 .destination:hover,.destination:focus-visible{outline:2px solid var(--green)}
-#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7.1</small></div></div><button class="button" id="save">Enregistrer</button></header>
+#both{background:#c1f680;color:#102f36}#notice{line-height:1.5}#notice:not(:empty){padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.driveGauge{margin:10px 12px;padding:11px 13px;border-left:5px solid;border-radius:9px;line-height:1.45;font-weight:650;font-size:13px}.driveGauge.green{background:#e2f6ec;color:#125b40;border-color:#169562}.driveGauge.amber{background:#fff1d2;color:#854100;border-color:#ec8900}.driveGauge.red{background:#ffe5e5;color:#99242b;border-color:#df3545}.night .driveGauge.green{background:#173e35;color:#a6f1c8}.night .driveGauge.amber{background:#46301b;color:#ffd69a}.night .driveGauge.red{background:#51262e;color:#ffc3c3}.full .driveGauge{display:none}</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><img alt="" src="./icon-192.png"></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V7.2</small></div></div><button class="button" id="save">Enregistrer</button></header>
 <div id="appbar"><select id="theme" aria-label="Apparence"><option value="auto">◐ Automatique</option><option value="light">☀ Clair</option><option value="dark">☾ Sombre</option></select><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Mettre à jour</button></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
@@ -237,7 +237,10 @@ $('back').onclick=()=>{if(!stops[0].p){stops[0].search();return}stops.push({p:st
 for(let n of [60,70,80,85,90,100,110,120,130])$('speed').add(new Option(n,n))
 
 let active='',dirty=false
-const key='trajet-pro-v4',clock=m=>String(Math.floor(m/60)%24).padStart(2,'0')+' h '+String(m%60).padStart(2,'0')+(m>=1440?' J+'+Math.floor(m/1440):'')
+const key='trajet-pro-v4',clock=m=>{
+ const t=Math.floor(m*60+1e-7),pad=n=>String(n).padStart(2,'0')
+ return pad(Math.floor(t/3600)%24)+' h '+pad(Math.floor(t/60)%60)+(t%60?' min '+pad(t%60)+' s':'')+(t>=86400?' J+'+Math.floor(t/86400):'')
+}
 function notify(t,bad=false){$('notice').textContent=t;$('notice').className=bad?'error':''}
 function invalidate(all=true){$('sharebox').hidden=true;if(all){$('summary').replaceChildren();$('next').textContent='';$('plan').hidden=true};dirty=true;$('save').textContent='Enregistrer';notify('')}
 function refresh(){invalidate();if(legs.length)show()}
@@ -428,12 +431,13 @@ function sheet(){
  function line(t,tag='p'){let a=document.createElement(tag);a.textContent=t;root.append(a);lines.push(t)}
  function url(t,u){link(root,t,u);lines.push(t+' '+u)}
  line($('name').value,'h2');line('Début de service à '+clock(begin())+' · '+stops[0].label)
- if(legs.length){line('Si tu reprends une activité après la dernière étape, recalcule la journée complète.');line('Fin estimée '+clock(window.dayPlan.now)+' · Pauses '+window.dayPlan.breaks+' min');for(let e of window.dayPlan.events)line(e.label)}
+ if(legs.length){line('Si tu reprends une activité après la dernière étape, recalcule la journée complète.');line('Fin estimée '+clock(window.dayPlan.now)+' · Pauses '+window.dayPlan.breaks+' min');if(enabled())line('Fin de tournée · '+margin(window.dayPlan.drive).label);for(let e of window.dayPlan.events)line(e.label)}
  line('Horaires estimés hors trafic en direct. Les GPS recalculent sans le profil camion.')
  for(let i=0;i<stops.length-1;i+=4){let list=stops.slice(i,i+5);url('Maps · '+(i+1)+' → '+(i+list.length),maps(list))}
  stops.slice(1).forEach((s,i)=>{
  let l=legs[i];line('\n'+(i+2)+' · '+s.label,'h3')
  line((l?l.schedule+' · '+km(l.distance)+' · ':'')+(s.type||'Livraison')+' · '+(s.minutes||0)+' min')
+ if(l&&enabled())line('À l’arrivée · '+margin(window.dayPlan.schedule[i].drive).label)
  if(s.note)line(s.note)
  url('Waze',waze(s));url('Google Maps',direct(s))
  })
@@ -448,7 +452,21 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('plain').v
 $('send').onclick=async()=>{try{await navigator.share({text:$('plain').value})}catch(e){if(e.name!=='AbortError')$('copy').click()}}
 $('sheet').onclick=()=>download('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trajet Pro · Feuille de route</title><style>body{font:16px/1.5 system-ui;color:#12383b;max-width:700px;margin:20px auto;padding:16px;overflow-wrap:anywhere}h3{border-top:2px solid #cadeda;padding-top:16px}a{display:inline-block;padding:12px;background:#006555;color:white;border-radius:9px;margin:4px;text-decoration:none}a+a{background:#164a74}</style><body>'+$('links').innerHTML+'</body></html>','text/html','.html')
 const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km'
-function time(t){let m=Math.ceil(t/60);return (m>=60?Math.floor(m/60)+' h ':'')+m%60+' min'}
+function time(t){
+ const n=Math.floor(t+1e-7),h=Math.floor(n/3600),m=Math.floor(n/60)%60
+ return [h?h+' h':'',m||!n?m+' min':'',n%60?n%60+' s':''].filter(Boolean).join(' ')
+}
+function margin(drive){
+ const left=Math.max(0,270*60000-Math.round(drive*60000))
+ const remaining=left<1000&&left?'moins de 1 s':time(left/1000)
+ return {level:left===0?'red':left<1800000?'amber':'green',label:left===0?'Limite de 4 h 30 atteinte':(left<1800000?'Vigilance':'Marge suffisante')+' · '+remaining+' de conduite restante avant 4 h 30'}
+}
+function gauge(drive,where){
+ const state=margin(drive),card=document.createElement('div')
+ card.className='driveGauge '+state.level
+ card.textContent=where+' · '+state.label
+ return card
+}
 const types=['Automatique','Agglomération','Autoroute','Route prioritaire','Prioritaire à chaussées séparées avec terre-plein','Autre route']
 function limits(){
  let v=$('vehicle').value
@@ -468,8 +486,8 @@ function maps(list){
 function nav(el){let n=document.createElement('div');n.className='nav';el.append(n);return n}
 function link(n,title,url){let a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='button secondary small';n.append(a)}
 function simulate(times,stops,start,prep,pl,transport,split){
- const work=[],events=[],schedule=[]
- function task(n,kind,i){if(n>0)work.push({n,kind,i})}
+ const M=60000,work=[],events=[],schedule=[]
+ function task(n,kind,i){if(n>0)work.push({n:Math.round(n*M),kind,i})}
  task(prep,'Préparation',-1)
  times.forEach((t,i)=>{
   let s=stops[i+1]
@@ -478,41 +496,49 @@ function simulate(times,stops,start,prep,pl,transport,split){
   task(+s.rest||0,'Pause',i)
  })
  const total=work.reduce((a,x)=>a+(x.kind==='Pause'?0:x.n),0)
- const target=total<360?0:transport?(total>540?45:30):20
- let now=start,drive=0,continuous=0,done=0,credit=0,first=false,breaks=0,remainingDrive=times.reduce((a,b)=>a+b,0)
+ const target=total<360*M?0:transport?(total>540*M?45:30):20
+ let now=start*M,drive=0,continuous=0,done=0,credit=0,first=false,breaks=0,remainingDrive=times.reduce((a,b)=>a+b,0)
  function rest(n,why,i,kind,manual=false){
   if(!n)return
   let before=drive,short=n<15
   if(n>=45||(first&&n>=30)){drive=0;first=false}
   else if(n>=15&&drive>0)first=true
   if(done>0&&done<total&&n>=(transport?15:20)){continuous=0;credit+=n}
-  let label=(manual?'Pause saisie':'Pause proposée')+' · '+clock(now)+' – '+clock(now+n)+' · '+n+' min · '+why+' · '+kind+(i>=0?(kind==='Route'?' '+(i+1)+' → '+(i+2):' à l’étape '+(i+2)):'')
+  let label=(manual?'Pause saisie':'Pause proposée')+' · '+clock(now/M)+' – '+clock(now/M+n)+' · '+n+' min · '+why+' · '+kind+(i>=0?(kind==='Route'?' '+(i+1)+' → '+(i+2):' à l’étape '+(i+2)):'')
   if(short)label+=' · trop courte pour être créditée'
   else if(pl&&before&&drive)label+=' · conduite cumulée conservée'
-  events.push({i,label,manual});now+=n;breaks+=n
+  events.push({i,label,manual,limit:pl&&before>=270*M});now+=Math.round(n*M);breaks+=n
  }
  for(let k=0;k<work.length;k++){
   const {kind,n,i}=work[k],road=kind==='Route'
-  if(kind==='Pause'){rest(n,'Arrêt prévu',i,kind,true);schedule[i].end=now;continue}
-  for(let m=0;m<n;m++){
-   let dueDrive=pl&&drive>=270
+  if(kind==='Pause'){rest(n/M,'Arrêt prévu',i,kind,true);schedule[i].end=now/M;continue}
+  for(let m=0;m<n;){
+   let dueDrive=pl&&drive>=270*M
    let need=target-credit
-   let imminent=work[k+1]?.kind==="Pause"&&work[k+1].n>=(transport?15:20)&&continuous+n-m<=360&&done+n-m<total&&credit+work[k+1].n>=target
-   let dueWork=(transport&&continuous>=360)||(!imminent&&need>0&&done>=345&&continuous>=15)
-   let splitNow=pl&&split&&!first&&drive>=135&&remainingDrive+drive>=270&&road&&!imminent
+   let imminent=work[k+1]?.kind==="Pause"&&work[k+1].n>=(transport?15:20)*M&&continuous+n-m<=360*M&&done+n-m<total&&credit+work[k+1].n/M>=target
+   let dueWork=(transport&&continuous>=360*M)||(!imminent&&need>0&&done>=345*M&&continuous>=15*M)
+   let splitNow=pl&&split&&!first&&drive>=135*M&&remainingDrive+drive>=270*M&&road&&!imminent
    if(dueDrive)rest(first?30:45,'4 h 30 de conduite',i,kind)
    else if(dueWork){
     let duration=transport?Math.max(15,need):20
-    if(pl&&drive>0&&drive+remainingDrive>=270)duration=first?Math.max(duration,30):45
+    if(pl&&drive>0&&drive+remainingDrive>=270*M)duration=first?Math.max(duration,30):45
     rest(duration,'Temps de travail',i,kind)
    }else if(splitNow)rest(15,'Première fraction de conduite',i,kind)
-   if(road){drive++;remainingDrive--}
-   continuous++;done++;now++
+   let advance=n-m
+   function until(delta){if(delta>0&&delta<advance)advance=delta}
+   if(road&&pl){
+    until(270*M-drive)
+    if(split&&!first)until(135*M-drive)
+   }
+   if(transport)until(360*M-continuous)
+   if(credit<target){until(345*M-done);until(15*M-continuous)}
+   if(road){drive+=advance;remainingDrive-=advance}
+   continuous+=advance;done+=advance;now+=advance;m+=advance
   }
-  if(road)schedule[i]={arrival:now,end:now}
-  else if(i>=0)schedule[i].end=now
+  if(road)schedule[i]={arrival:now/M,end:now/M,drive:drive/M}
+  else if(i>=0)schedule[i].end=now/M
  }
- return {events,now,breaks,total,schedule,drive,credit,target,continuous}
+ return {events,now:now/M,breaks,total:total/M,schedule,drive:drive/M,credit,target,continuous:continuous/M}
 }
 
 const defaults={prep:'0',regime:'transport',strategy:'one',rse:'auto'}
@@ -523,7 +549,7 @@ function captions(){
  $('ptitle').textContent='Pauses · '+($('regime').value==='transport'?'transport':'général')+(enabled()?($('strategy').value==='split'?' · 15 + 30 min':' · 45 min'):' · travail seul')
 }
 for(let k of Object.keys(defaults))$(k).oninput=()=>{captions();refresh()}
-function show(){let times=[],nodes=[];
+function show(){let times=[],nodes=[],elapsedMs=0;
 
  const caps=limits(),max=Number($('speed').value)||130
  let total=0,dist=0
@@ -540,9 +566,9 @@ function show(){let times=[],nodes=[];
  rows.push([step,kind])
  }
  while(offset<l.annotation.distance.length)add(offset++,0)
- let t=Math.ceil((l.duration+extra)/60)*60;total+=t;dist+=l.distance
+ let t=l.duration+extra;total+=t;dist+=l.distance
  let stop=stops[i+1],minutes=+stop.minutes||0
- times.push(t/60)
+ times.push(Math.round(total*1000)-elapsedMs);elapsedMs=Math.round(total*1000)
  let b=button($('legs'),(i+1)+' → '+(i+2)+'   ·   '+km(l.distance)+'   ·   '+time(t)+'   ↗',()=>{selected=i;fit();$('panel').scrollIntoView({block:'start'})},'leg')
  b.style.setProperty('--c',routeColor(i))
  let p=document.createElement('p');p.className='address';p.textContent=stops[i].label+' → '+stops[i+1].label;$('legs').append(p)
@@ -559,20 +585,22 @@ function show(){let times=[],nodes=[];
  }
  $('legs').append(details)
  })
- $('total').innerHTML='<div class="metric-main"><strong>'+time(total)+'</strong><strong>'+km(dist)+'</strong></div><p class="hint">Les applis recalculent leur parcours sans le profil camion. Vérifie les étapes dans Maps. Waze part de ta position actuelle.</p>'
+ $('total').innerHTML='<div class="metric-main"><strong>'+time(elapsedMs/1000)+'</strong><strong>'+km(dist)+'</strong></div><p class="hint">Les applis recalculent leur parcours sans le profil camion. Vérifie les étapes dans Maps. Waze part de ta position actuelle.</p>'
  let prep=Math.min(1440,Math.max(0,Math.round(+$('prep').value)))
  let result=simulate(times,stops,begin(),prep,enabled(),$('regime').value==='transport',$('strategy').value==='split')
  let {events,now,breaks,schedule}=result
  $('plan').hidden=false
- $('summary').innerHTML='<div><span>Conduite</span><b>'+time(total)+'</b></div><div><span>Travail avec conduite</span><b>'+time(result.total*60)+'</b></div><div><span>Pauses incluses</span><b>'+time(breaks*60)+'</b></div><div><span>Fin estimée</span><b>'+clock(now)+'</b></div>'
- if(enabled()&&result.drive>=270){let alert=document.createElement('p');alert.className='pauseCard';alert.textContent='4 h 30 atteintes en fin de tournée. Commence ton repos ou complète la pause de conduite avant toute autre activité.';$('total').append(alert)}
+ $('summary').innerHTML='<div><span>Conduite</span><b>'+time(elapsedMs/1000)+'</b></div><div><span>Travail avec conduite</span><b>'+time(result.total*60)+'</b></div><div><span>Pauses incluses</span><b>'+time(breaks*60)+'</b></div><div><span>Fin estimée</span><b>'+clock(now)+'</b></div>'
+ if(enabled())$('total').append(gauge(result.drive,'Fin de tournée estimée'))
+ if(enabled()&&result.drive>=270){let alert=document.createElement('p');alert.className='pauseCard';alert.textContent='Fin de service prévue à la limite. Si tu poursuis ton service, prévois la pause requise avant de reprendre.';$('total').append(alert)}
  $('next').textContent=events[0]?.label||'Aucune pause prévue sur cette tournée'
  let head=document.createElement('p');head.className='planText hint';head.textContent='Service à '+clock(begin())+' · Préparation '+prep+' min · Pauses '+breaks+' min · Fin '+clock(now);$('total').append(head)
  legs.forEach((l,i)=>{
  let x=schedule[i],s=stops[i+1];l.schedule='Arrivée '+clock(x.arrival)+(x.end>x.arrival?' · Fin '+clock(x.end):'')
+ if(enabled())nodes[i].after(gauge(x.drive,'À l’arrivée'))
  nodes[i].textContent=l.schedule+' · '+(s.type||'Livraison')+' '+(s.minutes||0)+' min'+(s.note?' · '+s.note:'')
  })
- for(let e of events){let p=document.createElement('div');p.className='pauseCard'+(e.manual?' manual':'');p.textContent=e.label
+ for(let e of events){let p=document.createElement('div');p.className=e.limit?'driveGauge red':'pauseCard'+(e.manual?' manual':'');p.textContent=e.label
  if(e.i<0)$('total').append(p);else nodes[e.i].before(p)}
  window.dayPlan=result
 
