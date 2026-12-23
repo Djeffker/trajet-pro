@@ -37,12 +37,12 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 @media(max-width:600px){.shift{gap:7px}.shift label{font-size:12px;line-height:1.3}.shift input{padding:6px 4px;font-size:16px}.shift input::-webkit-calendar-picker-indicator{width:13px;margin:0;padding:0}.shift p{font-size:12px}.job{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.job input,.job select{font-size:15px}.hero{padding-block:12px}.right:not(.full) .map-wrap{height:calc(100dvh - 325px)}.pageHeading{padding-block:10px}.workspace #sharebox{margin-top:0}}@media(max-width:355px){.shift{grid-template-columns:1fr 1fr}.shift label:last-of-type{grid-column:1/-1}.job{display:block}}
 #raz{color:var(--danger);padding:6px 9px;border:1px solid var(--rule);white-space:nowrap;font-size:13px;background:var(--paper)}#raz .icon{width:16px;height:16px}.hero .nameRow{flex:1 1 140px;min-width:0}.hero .stats:not(:empty){width:100%;flex-basis:100%}.hero .stats:empty{display:none}@media(max-width:500px){.hero .nameRow input{font-size:21px}.hero{gap:7px}.hero .nameRow{gap:0}#raz{padding:5px 7px}} .mapsChoice{padding:14px 0;border-top:1px solid var(--rule)}.mapsChoice select{margin:6px 0}.mapsChoice p{margin:0}#links .mapLaunch{display:flex;width:100%;margin:12px 0;padding:13px;font-size:15px;text-align:center;background:var(--action);color:white}</style></head><body><main class="app"><header class="mast"><div class="top">
 <div id="returnBar" hidden><button class="button" aria-label="Retour" id="returnView">Retour</button></div>
-<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.3.1</small></div>
+<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.3.2</small></div>
 <nav class="dock" aria-label="Navigation principale"><button id="editor" class="current"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Étapes</button><button id="toMap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Carte</button><button id="plan"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>Planning</button><button id="gps"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Liens GPS</button></nav>
 <button id="save" class="button">Enregistrer</button><button id="library" aria-label="Mes tournées" title="Mes tournées"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 5h7l2 3h9v12H3z"/></svg><span>Mes tournées</span></button><button id="options" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="workspace"><p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
 <div id="notice" role="status"></div>
-<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.3.1</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
+<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.3.2</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
 <label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>
@@ -57,7 +57,7 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 <p>Marchandises sous règlement européen · après 4 h 30 de conduite cumulée, 45 min sans travail, sauf début d’un repos. Fraction possible de 15 min minimum puis 30 min minimum dans cet ordre. Une livraison ou la grue ne remet pas la conduite à zéro. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006R0561-20241231" target="_blank" rel="noopener">Règlement 561/2006, art. 2 à 4 et 7</a>.</p>
 <p>Personnel roulant salarié des entreprises de transport routier concernées · maximum 6 h de travail consécutif. Si le travail journalier atteint 6 h et ne dépasse pas 9 h, prévoir 30 min, au-delà 45 min. Fractions de 15 min minimum. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026054561">Code des transports L3312-2</a> · <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32002L0015">Directive 2002/15/CE, art. 3 et 5</a>.</p>
 <p>Régime général salarié adulte · au moins 20 min consécutives dès 6 h de travail quotidien. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020444">Code du travail L3121-16</a>.</p>
-<p>Une même pause peut satisfaire les deux règles si elle en respecte les conditions. La proposition anticipe certaines pauses de travail à 5 h 45 et la première fraction de conduite vers 2 h 15. Ces horaires sont des choix de planification. Prévois un stationnement adapté avant l’échéance. Le calcul ne contrôle ni les repos journaliers et hebdomadaires, ni les dérogations ou accords particuliers.</p></details></details>
+<p>Une même pause peut satisfaire les deux règles si elle en respecte les conditions. En mode transport, la pause de travail est prévue à 6 h de travail si nécessaire. Pour une journée de 6 h pile, elle est avancée à 5 h 45. La première fraction de conduite peut être proposée vers 2 h 15. Ces horaires sont des choix de planification. Prévois un stationnement adapté avant l’échéance. Le calcul ne contrôle ni les repos journaliers et hebdomadaires, ni les dérogations ou accords particuliers.</p></details></details>
 </section><details class="fold" id="manage"><summary>Mes tournées et sauvegardes</summary>
 <div class="tools"><button id="list" class="button secondary small">Mes tournées</button><button id="new" class="button ghost small">＋ Nouvelle</button></div><div id="shelf" hidden></div>
 <div class="files"><button id="import" class="button ghost">Ouvrir un fichier</button><button id="shareTrip" class="button ghost">Partager la tournée</button></div>
@@ -713,17 +713,25 @@ function simulate(times,stops,start,prep,pl,transport,split){
  })
  const total=work.reduce((a,x)=>a+(x.kind==='Pause'?0:x.n),0)
  const target=total<360*M?0:transport?(total>540*M?45:30):20
+ // Une pause après la fin du travail ne compte pas.
+ const workDeadline=transport&&total>360*M?360*M:345*M
  let now=start*M,drive=0,continuous=0,done=0,credit=0,first=false,breaks=0,remainingDrive=times.reduce((a,b)=>a+b,0)
  function rest(n,why,i,kind,manual=false){
   if(!n)return
+  let extra=0
+  if(manual&&transport&&done>=workDeadline&&done<total){
+   const required=Math.max(target-credit,continuous>=360*M?30:0)
+   extra=Math.max(0,required-n)
+   n+=extra
+  }
   let before=drive,short=n<15
   if(n>=45||(first&&n>=30)){drive=0;first=false}
   else if(n>=15&&drive>0)first=true
   if(done>0&&done<total&&n>=(transport?15:20)){continuous=0;credit+=n}
-  let label=(manual?'Pause saisie':'Pause proposée')+' · '+clock(now/M)+' – '+clock(now/M+n)+' · '+n+' min · '+why+' · '+kind+(i>=0?(kind==='Route'?' '+(i+1)+' → '+(i+2):' à l’étape '+(i+2)):'')
+  let label=(extra?'Pause proposée (saisie '+(n-extra)+' min + complément '+extra+' min)':manual?'Pause saisie':'Pause proposée')+' · '+clock(now/M)+' – '+clock(now/M+n)+' · '+n+' min · '+why+' · '+kind+(i>=0?(kind==='Route'?' '+(i+1)+' → '+(i+2):' à l’étape '+(i+2)):'')
   if(short)label+=' · trop courte pour être créditée'
   else if(pl&&before&&drive)label+=' · conduite cumulée conservée'
-  events.push({i,label,manual,limit:pl&&before>=270*M});now+=Math.round(n*M);breaks+=n
+  events.push({i,label,manual:manual&&!extra,limit:pl&&before>=270*M});now+=Math.round(n*M);breaks+=n
  }
  for(let k=0;k<work.length;k++){
   const {kind,n,i}=work[k],road=kind==='Route'
@@ -732,11 +740,11 @@ function simulate(times,stops,start,prep,pl,transport,split){
    let dueDrive=pl&&drive>=270*M
    let need=target-credit
    let imminent=work[k+1]?.kind==="Pause"&&work[k+1].n>=(transport?15:20)*M&&continuous+n-m<=360*M&&done+n-m<total&&credit+work[k+1].n/M>=target
-   let dueWork=(transport&&continuous>=360*M)||(!imminent&&need>0&&done>=345*M&&continuous>=15*M)
+   let dueWork=(transport&&continuous>=360*M)||(need>0&&done>=workDeadline&&(transport||!imminent))
    let splitNow=pl&&split&&!first&&drive>=135*M&&remainingDrive+drive>=270*M&&road&&!imminent
    if(dueDrive)rest(first?30:45,'4 h 30 de conduite',i,kind)
    else if(dueWork){
-    let duration=transport?Math.max(15,need):20
+    let duration=transport?Math.max(continuous>=360*M?30:15,need):20
     if(pl&&drive>0&&drive+remainingDrive>=270*M)duration=first?Math.max(duration,30):45
     rest(duration,'Temps de travail',i,kind)
    }else if(splitNow)rest(15,'Première fraction de conduite',i,kind)
@@ -747,7 +755,7 @@ function simulate(times,stops,start,prep,pl,transport,split){
     if(split&&!first)until(135*M-drive)
    }
    if(transport)until(360*M-continuous)
-   if(credit<target){until(345*M-done);until(15*M-continuous)}
+   if(credit<target){until(workDeadline-done)}
    if(road){drive+=advance;remainingDrive-=advance}
    continuous+=advance;done+=advance;now+=advance;m+=advance
   }
