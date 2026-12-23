@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trajet Pro · Tournées poids lourds</title><style>
+:root{--ink:#17231d;--muted:#758078;--line:#e6e9e6;--green:#177c55;--lime:#c8ed70;--bg:#f4f6f3;--white:#fff;--amber:#f2a923}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}.app{max-width:1460px;margin:auto;padding:28px 34px 50px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:23px}.brand h1{font:800 21px Manrope;margin:0;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.top-right{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:20px;background:#fff;padding:9px 13px;color:#526058;font-size:12px}.pill span{color:var(--green);font-weight:700}.button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;font-family:inherit;cursor:pointer}.button:hover{background:#116a48}.button.secondary{color:var(--green);background:#e8f2ec}.button.ghost{color:#4d5a52;background:white;border:1px solid var(--line)}.button.small{font-size:12px;padding:8px 11px}.title{font:800 27px Manrope;letter-spacing:-1px;margin:0 0 6px}.subtitle{color:var(--muted);margin:0 0 23px}.layout{display:grid;grid-template-columns:425px 1fr;gap:18px;align-items:start}.panel{background:var(--white);border:1px solid #e8ebe8;border-radius:17px;box-shadow:0 3px 14px #18332308}.left{padding:19px}.section-title{font:700 14px Manrope;display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.hint{font:400 11px 'DM Sans';color:var(--muted)}.stop{position:relative;padding-left:28px;margin:0 0 9px}.stop:before{content:'';position:absolute;left:8px;top:17px;bottom:-17px;border-left:1px dashed #b7c5ba}.stop:last-of-type:before{display:none}.dot{position:absolute;left:2px;top:14px;width:13px;height:13px;border:3px solid #aeb8af;background:#fff;border-radius:50%;z-index:1}.stop:first-child .dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 2px white}.stop:last-of-type .dot{border-color:#e4a126;background:#e4a126;box-shadow:inset 0 0 0 2px white}.stop input{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px 37px 12px 12px;font:500 13px 'DM Sans';outline:none}.stop input:focus{border-color:#70a68a;box-shadow:0 0 0 3px #177c5512}.remove{position:absolute;right:9px;top:10px;border:0;background:transparent;color:#9aa29b;cursor:pointer;font-size:18px}.stop-label{margin:0 0 5px 2px;color:#89928b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}.addstop{margin:5px 0 18px 27px}.divider{height:1px;background:var(--line);margin:17px 0}.vehicle{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:#69756d;font-size:11px;font-weight:700;margin-bottom:6px}.field input,.field select{height:39px;border:1px solid var(--line);border-radius:9px;padding:0 11px;width:100%;font:13px 'DM Sans';background:white;color:var(--ink)}.field.full{grid-column:span 2}.calc{width:100%;margin-top:16px;padding:13px}.result{margin-top:16px}.metric-main{background:#eef6ef;border:1px solid #dfebe0;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:space-between}.metric-main strong{font:800 24px Manrope;letter-spacing:-.6px}.metric-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.metric-main .distance{text-align:right}.legs{margin-top:10px}.leg{display:grid;grid-template-columns:1fr auto;gap:9px;padding:12px 3px;border-bottom:1px solid #f0f1f0;align-items:center}.leg:last-child{border-bottom:0}.legname{font-size:12px;font-weight:600}.legmeta{font-size:11px;color:var(--muted);margin-top:4px}.legtime{font:700 13px Manrope;text-align:right}.legkm{font-size:11px;color:var(--muted);text-align:right;margin-top:4px}.right{overflow:hidden}.maphead{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.maphead strong{font:700 14px Manrope}.maphead small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.map-actions{display:flex;gap:7px}.map-wrap{height:523px;position:relative;background:#e8eee8}.map{height:100%;width:100%;background:#e8eee8}.map-message{position:absolute;z-index:500;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 17px;border-radius:12px;background:#fff;box-shadow:0 3px 20px #0002;text-align:center;min-width:220px;color:#425147;pointer-events:none}.map-message strong,.map-message span{display:block}.map-message strong{font-size:13px}.map-message span{font-size:11px;color:#758078;margin-top:4px}.map-message.hidden{display:none}.leaflet-routing-note{font-size:11px}.leaflet-container{font-family:'DM Sans',sans-serif}.mapfoot{padding:11px 16px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.disclaimer{padding:12px 13px;background:#fff7e9;border:1px solid #f5e5c4;color:#745724;border-radius:10px;font-size:11px;line-height:1.55;margin-top:13px}.disclaimer b{color:#604414}.empty{height:100%;display:grid;place-content:center;text-align:center;color:#68756d}.empty-icon{font-size:35px;margin-bottom:9px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#17231d;color:white;padding:11px 17px;border-radius:10px;display:none;box-shadow:0 6px 24px #0002;z-index:9999;font-size:13px}@media(max-width:980px){.layout{grid-template-columns:1fr}.app{padding:20px}.map-wrap{height:400px}.left{order:1}.right{order:2}}@media(max-width:570px){.app{padding:16px 12px 32px}.top{margin-bottom:20px}.top-right .pill{display:none}.title{font-size:24px}.layout{gap:12px}.left{padding:15px}.map-wrap{height:340px}.map-actions .ghost{display:none}}
+body,input,button,.stop input,.field select{font-family:system-ui,sans-serif}.layout{grid-template-columns:minmax(320px,400px) minmax(0,1fr)}.panel{min-width:0}.right{position:sticky;top:10px}.map-wrap{height:clamp(320px,59vh,680px);overflow:hidden;background:#e8efec}canvas{display:block;width:100%;height:100%;touch-action:none}.controls{position:absolute;right:10px;top:10px;display:grid;gap:5px}.controls button{font-size:20px;background:white;border:1px solid #ccd9d1;border-radius:10px;width:42px;height:42px}.stop{padding-left:26px;margin-bottom:18px}.stop input{font-size:16px;padding:12px}.stop-label{font-size:12px;color:#425147}.remove{top:-7px;color:#46574c}.dot{top:3px}.choices button,.leg{display:block;text-align:left;width:100%;background:#f2f7f4;color:#173b2c;border:0;border-bottom:1px solid #d5e1da;padding:12px;font:inherit;cursor:pointer;overflow-wrap:anywhere}.choices{max-height:240px;overflow:auto}.choices button:hover,.leg:hover{background:#e2f2e8}.tools,.maphead,.mapfoot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tools{margin-top:7px}.hint,.mapfoot,#msg,.choices{font:13px/1.5 system-ui;color:#43594c}#msg{color:#9e3f19;margin-top:8px}.leg{margin-top:8px;border-radius:10px;border-left:5px solid var(--c)}details{padding:9px;font-size:13px;line-height:1.6}summary{cursor:pointer;color:#166b4d}.full{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;border-radius:0}.full .map-wrap{flex:1;height:auto}.full #legs{overflow:auto;max-height:20vh}.title,.brand h1,.section-title,.maphead strong,.metric-main strong{font-family:system-ui}.button.small{min-height:38px}.metric-main strong{font-size:20px}
+@media(max-width:980px){.layout{display:flex;flex-direction:column}.panel{width:100%}.right{position:relative;top:auto}.right.full{position:fixed;top:0}.map-wrap{height:49svh;min-height:280px}.maphead{padding:12px}.app{padding:12px}.top-right{display:none}.full .map-wrap{min-height:100px}}
+.nav{display:flex;flex-wrap:wrap;gap:7px;padding:8px}.nav a{text-decoration:none;flex:auto;text-align:center;padding:11px 6px}.profile{padding:14px;background:#eff6f2;border-radius:14px}.profile select,details select{width:100%;font-size:15px;height:44px;background:white;border:1px solid #cbdcd2;border-radius:9px;margin:6px 0}.profile label{font-size:13px;font-weight:600}.address{font-size:13px;margin:6px 0;color:#315744;overflow-wrap:anywhere}.full #total .nav,.full #total .hint{display:none}.full #legs{min-height:0}canvas{touch-action:none;user-select:none}.leg{font-weight:650}#legs>p,#total .hint{padding:0 12px}.profile p{margin:5px 0}.controls{touch-action:manipulation}
+:root{--green:#006555;--bg:#edf2f2;--ink:#112f36}.app{max-width:1280px;padding:18px}.top{margin:0 0 10px}.brand h1{letter-spacing:-1px}.logo{background:#102f36;color:#b8f57c}.hero{background:#102f36;color:white;border-radius:20px;padding:20px;margin:12px 0 16px;position:relative;overflow:hidden}.hero svg{position:absolute;right:-12px;top:-8px;width:144px;opacity:.8;pointer-events:none}.hero input{background:#ffffff12;border:1px solid #ffffff3b;border-radius:9px;color:white;font:600 16px system-ui;padding:9px;min-width:0;max-width:100%}.hero label,.mini{display:block;color:#b9e8d9;font-size:12px;font-weight:600;margin-bottom:6px}.hero #name{width:calc(100% - 88px);font-size:19px}.hero .tools{margin-top:15px;align-items:end;gap:12px}.hero .button,#save{background:#c1f680;color:#102f36;min-height:44px}.hero .ghost{background:#ffffff16;color:white;border:1px solid #ffffff44}.top .button{background:#006555;color:white}#notice{font-size:13px;font-weight:600;color:#006555;overflow-wrap:anywhere}#notice.error{color:#a63615}#shelf{padding:14px;background:white;border-radius:14px}#shelf .tools{padding:8px 0;border-bottom:1px solid #eee}.job{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.job label{font-size:12px;color:#456560}.job input,.job select{width:100%;min-width:0;background:#f4f8f8;color:#19363b;border:1px solid #dfe9e8;border-radius:8px;font:14px system-ui;padding:9px;margin-top:4px}.job label:last-child{grid-column:span 2}.stop{border-bottom:1px solid #e4eceb;padding-bottom:14px}.stop:before{bottom:-21px}.dot{border-color:#008874}.panel{box-shadow:0 4px 18px #133e4510}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}.stats b{font-size:clamp(17px,3vw,24px);display:block}.stats span{color:#c3dfda;font-size:12px}.eta{margin:10px 12px;color:#006555;font-weight:700}.nav a{min-height:40px}.nav a:last-child:not(:only-child){background:#dff4ff;color:#115173}.right{position:relative;top:auto}.right.full{position:fixed}.full .mapfoot{padding:4px}.full .map-wrap{min-height:110px}.button{text-decoration:none}#sharebox{padding:12px}#sharebox textarea{width:100%;height:220px}#sharebox a{display:inline-block;margin:4px}#sharebox h3{margin:0 0 6px}#sharebox p{overflow-wrap:anywhere}.hero #summary:empty{display:none}.button:disabled{opacity:.55}#shelf button{overflow-wrap:anywhere}input{min-width:0}@media(max-width:600px){.app{padding:12px}.hero{padding:16px}.hero .tools{gap:7px}.hero svg{width:110px}.brand small{font-size:10px}.hero .button{padding:9px}.hero #name{width:calc(100% - 74px)}.tools button{font-size:12px}.left{padding:13px}.job{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fold{background:white;border:1px solid #dfe9e6;border-radius:13px;margin:9px 0;padding:0 12px}.fold>summary{padding:13px 0;font-size:14px;font-weight:650;color:#12383b;overflow-wrap:anywhere}.fold[open]{padding-bottom:12px}.fold[open]>summary{margin-bottom:6px;border-bottom:1px solid #e6eeea}.fold .tools{gap:6px}.stop{padding:0 0 0 5px;margin:0;border:0}.stop:before,.dot,.stop-label{display:none}.remove{position:static;font:600 13px system-ui;color:#a23a20;margin-top:8px;min-height:36px}.pauseCard{background:#fff5da;border-left:4px solid #d1a13d;border-radius:7px;padding:11px;margin:9px;font-size:13px;line-height:1.55;color:#593f10}.pauseCard.manual{background:#ebf6f1;border-color:#207961;color:#145045}.stats{grid-template-columns:repeat(2,1fr)}.guide{font-size:13px;line-height:1.55}.guide a{color:#006555}.profile input{display:block;width:100%;padding:10px;border:1px solid #cbdcd2;border-radius:9px;margin:5px 0 10px;font-size:16px}.fold .job label:last-child{grid-column:span 2}.hero{margin:8px 0}.leg{margin-top:12px}.full .pauseCard,.full .planText{display:none}.full #total{max-height:14vh;overflow:auto}#sharebox{margin:10px 0}#shelf{padding:4px}.tools .button{min-height:40px}#next{color:#c1f680;font-weight:600;margin-top:8px;font-size:13px}#next:empty{display:none}.top{margin-bottom:4px}.hero .tools{align-items:center}.hero .tools button{margin-top:15px}.hero .tools input{max-width:118px}#go{margin-top:5px}.job select{max-width:100%}.fold>summary span{display:block;font-weight:400;font-size:12px;color:#527066}.fold>summary{list-style-position:inside}.fold>summary::marker{color:#007361}
+</style></head><body><main class="app"><header class="top"><div class="brand"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h16v13H3zM19 13h5l5 6v3H19"/><circle cx="9" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg></div><div><h1>Trajet Pro</h1><small>LIVRAISONS · V5</small></div></div><button class="button" id="save">Enregistrer</button></header>
+<div id="notice" role="status"></div>
+<details class="fold" id="manage"><summary>Mes tournées et sauvegardes</summary><div class="tools"><button id="list" class="button ghost small">Ouvrir</button><button id="new" class="button ghost small">＋ Nouvelle</button><button class="button ghost small" id="backup">Exporter</button><button class="button ghost small" id="import">Importer</button><input hidden type="file" id="file" accept=".json,application/json"></div><div id="shelf" hidden></div></details>
+<section class="hero"><svg viewBox="0 0 140 110" fill="none" stroke="#baf67c" stroke-width="3"><path d="M150 80H74Q45 80 66 57L90 32Q110 9 80 9H34" stroke-dasharray="6 5"/><circle cx="64" cy="76" r="7" fill="#102f36"/><path d="M101 56Q69 19 101 15Q132 19 101 56Z" fill="#baf67c"/><circle cx="101" cy="30" r="5" fill="#102f36"/></svg>
+<label for="name">NOM DE LA TOURNÉE</label><input id="name" maxlength="80" value="Ma tournée">
+<div class="tools"><div><label for="start">Début de service</label><input id="start" type="time" value="07:00"></div><button class="button small" id="gps">Liens GPS ↗</button><button class="button ghost small" id="plan" hidden>Planning</button></div><div class="stats" id="summary"></div><div id="next"></div></section>
+<section class="panel" id="sharebox" hidden><h3>Ma feuille de route</h3><div class="hint">Partage les liens dans un message à toi-même ou conserve la fiche HTML dans tes téléchargements. Waze et Maps recalculent sans le profil camion. Les notes sont incluses.</div><div class="tools"><button class="button small" id="send">Partager</button><button class="button ghost small" id="copy">Copier les liens</button><button class="button ghost small" id="sheet">Fiche HTML</button></div><p id="feedback" role="status"></p><textarea id="plain" hidden readonly></textarea><div id="links"></div></section>
+<div class="layout"><section class="panel left"><h2 class="title">Mes étapes</h2><p class="hint">Saisis une adresse, une enseigne avec sa commune ou des coordonnées GPS. Choisis ensuite le résultat qui correspond à la livraison.</p><div id="stops"></div>
+<div class="tools"><button class="button secondary small" id="add">＋ Client</button><button class="button ghost small" id="back">↩ Retour au départ</button></div><div class="divider"></div>
+<details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
+<label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>
+<details><summary>Repères de vitesse en France</summary>Utilise le PTAC du véhicule ou le PTRA de l’ensemble. Hors conditions particulières et sous réserve de la signalisation. Pour les marchandises ordinaires, le seuil de 7,5 t ne change pas les vitesses de ce calcul. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028436426">Article R413-8</a></details></div>
+</details><details class="fold"><summary id="ptitle">Service et pauses</summary>
+<div class="profile"><label for="prep">Travail avant de rouler (min)</label><input id="prep" type="number" min="0" max="1440" value="0">
+<label for="regime">Régime de travail à vérifier avec l’employeur</label><select id="regime"><option value="transport">Transport routier · personnel roulant</option><option value="general">Salarié · régime général</option></select>
+<label for="rse">Conduite marchandises · règlement 561/2006</label><select id="rse"><option value="auto">Automatique · PL en France</option><option value="yes">Applicable</option><option value="no">Non applicable</option></select>
+<label for="strategy">Pause de conduite</label><select id="strategy"><option value="one">45 min en une fois</option><option value="split">15 min puis 30 min</option></select>
+<p class="hint">Prévision sur une journée complète, compteurs à zéro au début du service. Saisis toutes tes activités. Les pauses proposées sont incluses dans les horaires. Pour les déplacer, ajoute une pause à une étape antérieure.</p></div>
+<details class="guide"><summary>Règles et sources officielles</summary>
+<p>Marchandises sous règlement européen · après 4 h 30 de conduite cumulée, 45 min sans travail, sauf début d’un repos. Fraction possible de 15 min minimum puis 30 min minimum dans cet ordre. Une livraison ou la grue ne remet pas la conduite à zéro. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006R0561-20241231" target="_blank" rel="noopener">Règlement 561/2006, art. 2 à 4 et 7</a>.</p>
+<p>Personnel roulant salarié des entreprises de transport routier concernées · maximum 6 h de travail consécutif. Si le travail journalier atteint 6 h et ne dépasse pas 9 h, prévoir 30 min, au-delà 45 min. Fractions de 15 min minimum. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026054561">Code des transports L3312-2</a> · <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32002L0015">Directive 2002/15/CE, art. 3 et 5</a>.</p>
+<p>Régime général salarié adulte · au moins 20 min consécutives dès 6 h de travail quotidien. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020444">Code du travail L3121-16</a>.</p>
+<p>Une même pause peut satisfaire les deux règles si elle en respecte les conditions. La proposition anticipe certaines pauses de travail à 5 h 45 et la première fraction de conduite vers 2 h 15. Ces horaires sont des choix de planification. Prévois un stationnement adapté avant l’échéance. Le calcul ne contrôle ni les repos journaliers et hebdomadaires, ni les dérogations ou accords particuliers.</p></details></details>
+<button class="button calc" id="go">Calculer et voir le tracé →</button><div id="msg" role="status"></div><details><summary>Limites du calcul routier</summary><div class="disclaimer">Estimation sur itinéraire routier général sans filtre de tonnage. Le calcul utilise les indications d’autoroute disponibles et un plafond par défaut ailleurs. Les zones urbaines, routes prioritaires et chaussées séparées ne sont pas identifiées automatiquement. Ajuste les routes dans le détail du trajet.</div></details></section>
+<section class="panel right" id="panel"><div class="maphead"><strong>Carte de la tournée</strong><small>Écarte deux doigts pour zoomer</small><div class="tools"><button class="button ghost small" id="fit">Tout voir</button><button class="button secondary small" id="big">Agrandir</button></div></div>
+<div class="map-wrap"><canvas id="map" aria-label="Carte interactive de la tournée"></canvas><div class="controls"><button id="plus">+</button><button id="minus">−</button></div></div>
+<div class="mapfoot"><span id="status">Chargement du plan…</span><button class="button ghost small" id="retry">Recharger le fond</button></div><div id="total"></div><div id="legs"></div><div class="mapfoot">© IGN · Géoplateforme · © OpenStreetMap contributors · OSRM<button class="button ghost small" id="clear">Effacer le tracé</button></div></section></div></main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('map'),ctx=canvas.getContext('2d'),colors=['#00684e','#c04b00','#2855c2','#933589']
+let stops=[{},{}],legs=[],selected=-1,revision=0,center=[-2.5,48.45],z=9,tiles=new Map(),drag=null
+const project=([x,y])=>[(x+180)/360,(1-Math.asinh(Math.tan(y*Math.PI/180))/Math.PI)/2]
+const inverse=([x,y])=>[360*x-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI]
+function fit(){
+ let points=selected>=0?legs[selected].points:legs.flatMap(l=>l.points)
+ if(!points.length)points=stops.filter(s=>s.p).map(s=>s.p)
+ if(points.length){
+ let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity
+ for(let p of points){let [x,y]=project(p);a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+ center=inverse([(a+c)/2,(b+d)/2]);z=Math.max(2,Math.min(17,Math.floor(Math.log2(Math.min((canvas.clientWidth-110)/(c-a||1e-8),(canvas.clientHeight-90)/(d-b||1e-8))/256))))
+ }draw()
+}
+let frame
+function redraw(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2),scale=256*2**z
+ if(!w||!h)return
+ canvas.width=w*r;canvas.height=h*r;ctx.scale(r,r)
+ let [cx,cy]=project(center),ox=w/2-cx*scale,oy=h/2-cy*scale
+ function xy(p){let [x,y]=project(p);return [x*scale+ox,y*scale+oy]}
+ let ok=0,pending=0,tz=Math.round(z),tile=256*2**(z-tz)
+ for(let x=Math.floor(-ox/tile);x<(w-ox)/tile;x++)for(let y=Math.floor(-oy/tile);y<(h-oy)/tile;y++){
+ const key=[tz,x,y].join('/')
+ let im=tiles.get(key)
+ if(!im){
+ im=new Image();tiles.set(key,im);im.onload=im.onerror=redraw
+ im.src='https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX='+tz+'&TILECOL='+x+'&TILEROW='+y
+ }
+ if(im.naturalWidth){ctx.drawImage(im,Math.floor(x*tile+ox),Math.floor(y*tile+oy),Math.ceil(tile)+1,Math.ceil(tile)+1);ok++}else if(!im.complete)pending++
+ }
+ while(tiles.size>240)tiles.delete(tiles.keys().next().value)
+ $('status').textContent=(ok?'Plan IGN':pending?'Chargement du plan…':'Fond inaccessible')+(legs.length?' · '+(selected<0?'Tournée complète':'Trajet '+(selected+1)):'')
+ ctx.lineJoin=ctx.lineCap='round'
+ legs.forEach((l,i)=>{
+ if(selected>=0&&selected!==i)return
+ ctx.beginPath();l.points.forEach((p,j)=>{if(j)ctx.lineTo(...xy(p));else ctx.moveTo(...xy(p))})
+ ctx.strokeStyle='white';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle=colors[i%4];ctx.lineWidth=5;ctx.stroke()
+ })
+ const labels=new Map()
+ stops.forEach((s,i)=>{if(!s.p||selected>=0&&i!==selected&&i!==selected+1)return
+ let p=legs[i]?.points[0]||legs[i-1]?.points.at(-1)||s.p
+ let key=p.join(',');if(!labels.has(key))labels.set(key,{p,n:[]});labels.get(key).n.push(i+1)})
+ for(let {p,n} of labels.values()){let [x,y]=xy(p);ctx.beginPath();ctx.arc(x,y,n.length>1?19:14,0,Math.PI*2);ctx.fillStyle='#132e28';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke();ctx.fillStyle='white';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(n.join('/'),x,y+4)}
+}
+const fingers=new Map()
+function gesture(){
+ const [a,b=a]=[...fingers.values()],r=canvas.getBoundingClientRect()
+ return [(a[0]+b[0]-r.left-r.right)/2,(a[1]+b[1]-r.top-r.bottom)/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]
+}
+function anchor(){drag=fingers.size?[...gesture(),z,...project(center)]:null}
+canvas.onpointerdown=e=>{if(fingers.size>=2)return;canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);anchor()}
+canvas.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,[e.clientX,e.clientY])
+ const [x,y,d]=gesture(),[u,v,start,zoom,a,b]=drag
+ z=Math.max(2,Math.min(18,zoom+Math.log2(d/start)))
+ center=inverse([a+u/(256*2**zoom)-x/(256*2**z),b+v/(256*2**zoom)-y/(256*2**z)])
+ redraw()
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(fingers.delete(e.pointerId))anchor()}
+canvas.addEventListener('wheel',e=>{e.preventDefault();z=Math.max(2,Math.min(18,z-Math.sign(e.deltaY)*0.5));redraw()},{passive:false})
+$('plus').onclick=()=>{z=Math.min(18,z+1);draw()}
+$('minus').onclick=()=>{z=Math.max(2,z-1);draw()}
+$('retry').onclick=()=>{tiles.clear();draw()}
+$('fit').onclick=()=>{selected=-1;fit()}
+$('big').onclick=()=>{let on=$('panel').classList.toggle('full');$('big').textContent=on?'Réduire':'Agrandir';fit()}
+window.onresize=fit
+function reset(){invalidate();revision++;legs=[];selected=-1;$('legs').replaceChildren();$('total').replaceChildren();$('msg').textContent='';draw()}
+$('clear').onclick=reset
+async function get(url){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),14000)
+ try{let res=await fetch(url,{signal:ctrl.signal});if(!res.ok)throw Error(res.status);return await res.json()}finally{clearTimeout(timer)}
+}
+const geo=(q,index='address')=>get('https://data.geopf.fr/geocodage/search?limit=6&index='+index+'&q='+encodeURIComponent(q)).then(d=>d.features.map(f=>({label:f.properties.label||[f.properties.name,f.properties.city].filter(Boolean).join(' '),p:f.geometry.coordinates.slice(0,2)})))
+async function firms(q){
+ let d=await get('https://recherche-entreprises.api.gouv.fr/search?per_page=6&q='+encodeURIComponent(q))
+ return d.results.flatMap(r=>(r.matching_etablissements?.length?r.matching_etablissements:[r.siege]).filter(e=>e?.adresse).map(e=>({label:(e.liste_enseignes?.[0]||r.nom_complet)+' · '+e.adresse,address:e.adresse,p:e.longitude&&e.latitude?[+e.longitude,+e.latitude]:null}))).slice(0,12)
+}
+function button(parent,label,fn,cls=''){let el=document.createElement('button');el.className=cls;el.textContent=label;el.onclick=fn;parent.append(el);return el}
+function render(){
+ $('stops').replaceChildren()
+ stops.forEach((s,i)=>{
+ let fold=document.createElement('details');fold.className='fold';fold.open=!s.p
+ let title=document.createElement('summary');fold.append(title);$('stops').append(fold)
+ function caption(){title.textContent=(i+1)+' · '+(s.label||(!i?'Départ':'Lieu de livraison'));let sub=document.createElement('span');sub.textContent=(!i?'Départ':(s.type||'Livraison')+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':''))+' · Modifier';title.append(sub)}
+ caption()
+ let box=document.createElement('div');box.className='stop';fold.append(box)
+ box.innerHTML='<div class="dot"></div><div class="stop-label">'+(i+1)+' · '+(!i?'Départ':i===stops.length-1?'Arrivée':'Étape')+(s.p?' ✓':'')+'</div><input autocomplete="off" placeholder="Entreprise, rue, commune…"><div class="tools"></div><div class="choices" aria-live="polite"></div>'
+ let input=box.querySelector('input'),tools=box.querySelector('.tools'),out=box.querySelector('.choices'),seq=0
+ input.value=s.label||'';input.setAttribute('aria-label','Lieu '+(i+1))
+ let address=document.createElement('div');address.className='address';if(s.p)address.textContent=s.label;input.after(address)
+ input.oninput=()=>{address.textContent='';seq++;s.label=input.value;caption();s.p=null;box.querySelector('.stop-label').textContent=box.querySelector('.stop-label').textContent.replace(' ✓','');out.replaceChildren();reset()}
+ function choose(v){s.label=v.label;s.p=v.p;reset();render();fit()}
+ async function search(mode='all',query=input.value){
+ let id=++seq,q=query.trim().replace(/\s+/g,' ')
+ if(!q){input.focus();out.textContent='Indique un lieu.';return}
+ let gps=q.match(/^(-?\d+(?:\.\d+)?)[,; ]+(-?\d+(?:\.\d+)?)$/)
+ if(gps&&Math.abs(+gps[1])<85&&Math.abs(+gps[2])<180){choose({label:q,p:[+gps[2],+gps[1]]});return}
+ out.textContent='Recherche en cours…'
+ let street=q.match(/(?:^|[ ,–—-])((?:\d{1,5}\s*(?:bis|ter)?[ ,]+)?(?:rue|rte|route|avenue|av|bd|boulevard|allée|impasse|chemin|quai|place|zi|za|zone|lieu-dit)\b.*)/i)?.[1]||q
+ let jobs=mode==='business'?[firms(q),geo(q,'poi')]:[geo(street)]
+ if(street!==q&&mode!=='business')jobs.push(geo(q))
+ if(mode==='all')jobs.push(geo(q,'poi'),firms(q))
+ let results=await Promise.allSettled(jobs)
+ if(id!==seq)return
+ out.replaceChildren();let seen=new Set()
+ for(let row of results)for(let v of row.value||[]){
+ if(!v.label||seen.has(v.label)||v.p&&!v.p.every(Number.isFinite))continue
+ seen.add(v.label)
+ button(out,v.label+(v.p?'':' · Localiser cette adresse'),()=>v.p?choose(v):search('address',v.address))
+ }
+ if(!seen.size)out.textContent=results.every(r=>r.status==='rejected')?'Services inaccessibles. Ouvre le fichier dans Chrome ou saisis la latitude et la longitude.':'Aucun résultat. Essaie la rue et la commune seules, ou les coordonnées GPS.'
+ else out.prepend('Choisis le bon emplacement ('+seen.size+')')
+ }
+ s.search=()=>{fold.open=true;box.scrollIntoView({block:'center'});search()}
+ input.onkeydown=e=>{if(e.key==='Enter')search()}
+ button(tools,'Rechercher le lieu',()=>search(),'button secondary small')
+  if(i){
+ let job=document.createElement('div');job.className='job'
+ job.innerHTML='<label>Intervention<select><option>Livraison</option><option>Grue</option><option>Chargement</option><option>Pause</option><option>Retour dépôt</option></select></label><label>Durée en min<input type="number" min="0" max="1440" step="1"></label><label>Note de livraison<input maxlength="240" placeholder="Portail, accès, matériaux…"></label>'
+ box.append(job)
+ let [type,minutes,note]=job.querySelectorAll('select,input')
+ type.value=s.type||'Livraison';minutes.value=s.minutes||0;note.value=s.note||''
+ type.onchange=()=>{s.type=type.value;caption();refresh()}
+ minutes.oninput=()=>{s.minutes=Math.max(0,Math.min(1440,Math.round(+minutes.value)));caption();refresh()}
+ minutes.onchange=()=>minutes.value=s.minutes
+ let rest=document.createElement('label');rest.innerHTML='Pause après intervention (min)<input type="number" min="0" max="1440" placeholder="0">'
+ let dur=rest.querySelector('input');dur.value=s.rest||0;dur.oninput=()=>{s.rest=Math.max(0,Math.min(1440,Math.round(+dur.value)));caption();refresh()};dur.onchange=()=>dur.value=s.rest;job.append(rest)
+ note.oninput=()=>{s.note=note.value;invalidate(false)}
+ }
+ if(stops.length>2)button(box,'Supprimer cette étape',()=>{stops.splice(i,1);reset();render();fit()},'remove')
+ })
+}
+$('add').onclick=()=>{stops.push({});reset();render();$('stops').lastChild.querySelector('input').focus()}
+$('back').onclick=()=>{if(!stops[0].p){stops[0].search();return}stops.push({p:stops[0].p,label:stops[0].label,type:'Retour dépôt'});reset();render();fit()}
+for(let n of [60,70,80,85,90,100,110,120,130])$('speed').add(new Option(n,n))
+
+let active='',dirty=false
+const key='trajet-pro-v4',clock=m=>String(Math.floor(m/60)%24).padStart(2,'0')+' h '+String(m%60).padStart(2,'0')+(m>=1440?' J+'+Math.floor(m/1440):'')
+function notify(t,bad=false){$('notice').textContent=t;$('notice').className=bad?'error':''}
+function invalidate(all=true){$('sharebox').hidden=true;if(all){$('summary').replaceChildren();$('next').textContent='';$('plan').hidden=true};dirty=true;$('save').textContent='Enregistrer';notify('')}
+function refresh(){invalidate();if(legs.length)show()}
+function read(){return JSON.parse(localStorage.getItem(key)||'{"items":[]}')}
+function snapshot(){return JSON.parse(JSON.stringify({version:5,settings:settings(),name:$('name').value.trim()||'Ma tournée',start:$('start').value||'07:00',vehicle:$('vehicle').value,speed:$('speed').value,stops,legs:legs.map(l=>({duration:l.duration,distance:l.distance,annotation:{distance:l.annotation.distance,duration:l.annotation.duration},steps:l.steps.map(s=>({mode:s.mode,name:s.name,ref:s.ref,distance:s.distance,geometry:s.geometry,intersections:s.intersections?.filter(x=>x.classes?.includes('motorway')).map(()=>({classes:['motorway']}))}))}))}))}
+function apply(d,id=''){
+ reset();$('manage').open=false;active=id;for(let [k,v] of Object.entries(defaults))$(k).value=d.settings?.[k]??v;stops=d.stops.map(s=>typeof s==='string'?{label:s}:s)
+ $('name').value=d.name||'Ma tournée';$('start').value=d.start||'07:00';$('vehicle').value=d.vehicle||'rigid';$('speed').value=d.speed||'auto'
+ legs=(d.legs||[]).map(l=>({...l,points:l.steps.flatMap(s=>s.geometry.coordinates)}))
+ render();profile();fit();dirty=false;$('shelf').hidden=true;window.scrollTo(0,0)
+}
+function safe(){return !dirty||confirm('Quitter la tournée sans enregistrer les changements ?')}
+function write(db){let raw=JSON.stringify(db);localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error()}
+$('save').onclick=()=>{
+ try{
+ let db=read(),d=snapshot(),old=db.items.find(v=>v.id===active)
+ let id=old&&old.name===d.name?active:Date.now()+'-'+Math.random()
+ db.items=[{...d,id,when:new Date().toLocaleString('fr-FR')},...db.items.filter(x=>x.id!==id)];db.last=id;write(db)
+ active=id;dirty=false;$('save').textContent='✓ Enregistrée';notify('« '+d.name+' » enregistrée sur ce navigateur · '+db.items.length+' tournée(s).');$('shelf').hidden=true
+ }catch{notify('Stockage local indisponible ou plein. Appuie sur Exporter pour garder une copie JSON.',true);$('save').textContent='Réessayer'}
+}
+$('new').onclick=()=>{if(safe())apply({stops:[{},{}],vehicle:$('vehicle').value,speed:$('speed').value})}
+function shelf(){
+ let el=$('shelf');el.hidden=false;el.replaceChildren()
+ try{let db=read();el.textContent=db.items.length?'Ouvre une tournée. Change son nom avant d’enregistrer pour créer une copie.':'Aucune tournée enregistrée dans ce navigateur.'
+ for(let d of db.items){
+ let row=nav(el);row.className='tools'
+ button(row,d.name+' · '+d.stops.length+' étapes · '+d.when,()=>{if(safe()){apply(d,d.id);notify('Tournée chargée.')}},'button secondary small')
+ button(row,'Supprimer',()=>{if(!confirm('Supprimer « '+d.name+' » ?'))return
+ try{let current=read();current.items=current.items.filter(x=>x.id!==d.id);if(current.last===d.id)current.last=current.items[0]?.id;write(current);if(active===d.id){active='';invalidate(false)}shelf()}catch{notify('Suppression impossible.',true)}},'button ghost small')
+ }}catch{el.textContent='Stockage inaccessible. Utilise Importer et Exporter.'}
+}
+$('list').onclick=()=>{if($('shelf').hidden)shelf();else $('shelf').hidden=true}
+function download(data,type,ext){
+ let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=($('name').value.replace(/[^\wÀ-ÿ -]/g,'_')||'Tournee')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+$('backup').onclick=()=>download(JSON.stringify(snapshot()),'application/json','.json')
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return
+ let prev=snapshot(),id=active,changed=dirty
+ try{let d=JSON.parse(await file.text())
+ if(![4,5].includes(d.version)||!Array.isArray(d.stops)||d.stops.length<2||d.stops.some(s=>s.p&&(!Array.isArray(s.p)||s.p.length!==2||!s.p.every(Number.isFinite)))||!Array.isArray(d.legs)||d.legs.length&&d.legs.length!==d.stops.length-1)throw Error()
+ if(safe()){apply(d);dirty=true;notify('Copie importée. Enregistre-la pour la garder ici.')}
+ }catch{apply(prev,id);dirty=changed;notify('Fichier invalide. Choisis une sauvegarde JSON de Trajet Pro V4 ou V5.',true)}finally{e.target.value=''}
+}
+$('name').oninput=()=>invalidate(false);$('start').oninput=refresh
+function begin(){let [h,m]=($('start').value||'07:00').split(':').map(Number);return h*60+m}
+function waze(s){return 'https://waze.com/ul?ll='+encodeURIComponent(coord(s))+'&navigate=yes'}
+function direct(s){return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(coord(s))}
+function sheet(){
+ let root=$('links');root.replaceChildren();let lines=[]
+ function line(t,tag='p'){let a=document.createElement(tag);a.textContent=t;root.append(a);lines.push(t)}
+ function url(t,u){link(root,t,u);lines.push(t+' '+u)}
+ line($('name').value,'h2');line('Début de service à '+clock(begin())+' · '+stops[0].label)
+ if(legs.length){line('Si tu reprends une activité après la dernière étape, recalcule la journée complète.');line('Fin estimée '+clock(window.dayPlan.now)+' · Pauses '+window.dayPlan.breaks+' min');for(let e of window.dayPlan.events)line(e.label)}
+ line('Horaires estimés hors trafic en direct. Les GPS recalculent sans le profil camion.')
+ for(let i=0;i<stops.length-1;i+=4){let list=stops.slice(i,i+5);url('Maps · '+(i+1)+' → '+(i+list.length),maps(list))}
+ stops.slice(1).forEach((s,i)=>{
+ let l=legs[i];line('\n'+(i+2)+' · '+s.label,'h3')
+ line((l?l.schedule+' · '+km(l.distance)+' · ':'')+(s.type||'Livraison')+' · '+(s.minutes||0)+' min')
+ if(s.note)line(s.note)
+ url('Waze',waze(s));url('Google Maps',direct(s))
+ })
+ $('plain').value=lines.join('\n');$('plain').hidden=true;$('feedback').textContent=''
+}
+$('gps').onclick=()=>{if(!$('sharebox').hidden){$('sharebox').hidden=true;return}
+ if(stops.some(s=>!s.p)){notify('Sélectionne les adresses de toutes les étapes pour générer les liens.',true);return}
+ sheet();$('sharebox').hidden=false;$('sharebox').scrollIntoView({block:'start'})
+}
+$('plan').onclick=()=>{if(legs.length)$('total').scrollIntoView({block:'start'})}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('plain').value);$('feedback').textContent='Liens copiés. Colle-les dans ton message.'}catch{$('plain').hidden=false;$('plain').select();$('feedback').textContent='Sélectionne le texte puis choisis Copier.'}}
+$('send').onclick=async()=>{try{await navigator.share({text:$('plain').value})}catch(e){if(e.name!=='AbortError')$('copy').click()}}
+$('sheet').onclick=()=>download('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trajet Pro · Feuille de route</title><style>body{font:16px/1.5 system-ui;color:#12383b;max-width:700px;margin:20px auto;padding:16px;overflow-wrap:anywhere}h3{border-top:2px solid #cadeda;padding-top:16px}a{display:inline-block;padding:12px;background:#006555;color:white;border-radius:9px;margin:4px;text-decoration:none}a+a{background:#164a74}</style><body>'+$('links').innerHTML+'</body></html>','text/html','.html')
+const km=m=>(m/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km'
+function time(t){let m=Math.ceil(t/60);return (m>=60?Math.floor(m/60)+' h ':'')+m%60+' min'}
+const types=['Automatique','Agglomération','Autoroute','Route prioritaire','Prioritaire à chaussées séparées avec terre-plein','Autre route']
+function limits(){
+ let v=$('vehicle').value
+ return v==='vl'?[130,50,130,80,110,80]:[v==='semi'?60:80,50,90,80,v.startsWith('pl')?90:80,v==='semi'?60:80]
+}
+function profile(){captions();
+ let a=limits()
+ $('rules').textContent='Repères en km/h · Ville '+a[1]+' · Autoroute '+a[2]+' · Prioritaire '+a[3]+' · Prioritaire à chaussées séparées avec terre-plein '+a[4]+' · Autres routes '+a[5]+'. '+($('vehicle').value==='vl'?'En mode auto, estimation routière plafonnée à 130.':'Hors autoroute identifiée, plafond auto de '+a[0]+'.')
+ if(legs.length)show()
+}
+function coord(s){return [s.p[1],s.p[0]].join(',')}
+function maps(list){
+ let params=new URLSearchParams({api:1,origin:coord(list[0]),destination:coord(list.at(-1)),travelmode:'driving'})
+ if(list.length>2)params.set('waypoints',list.slice(1,-1).map(coord).join('|'))
+ return 'https://www.google.com/maps/dir/?'+params
+}
+function nav(el){let n=document.createElement('div');n.className='nav';el.append(n);return n}
+function link(n,title,url){let a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='button secondary small';n.append(a)}
+function simulate(times,stops,start,prep,pl,transport,split){
+ const work=[],events=[],schedule=[]
+ function task(n,kind,i){if(n>0)work.push({n,kind,i})}
+ task(prep,'Préparation',-1)
+ times.forEach((t,i)=>{
+  let s=stops[i+1]
+  work.push({n:t,kind:'Route',i})
+  task(+s.minutes||0,s.type||'Livraison',i)
+  task(+s.rest||0,'Pause',i)
+ })
+ const total=work.reduce((a,x)=>a+(x.kind==='Pause'?0:x.n),0)
+ const target=total<360?0:transport?(total>540?45:30):20
+ let now=start,drive=0,continuous=0,done=0,credit=0,first=false,breaks=0,remainingDrive=times.reduce((a,b)=>a+b,0)
+ function rest(n,why,i,kind,manual=false){
+  if(!n)return
+  let before=drive,short=n<15
+  if(n>=45||(first&&n>=30)){drive=0;first=false}
+  else if(n>=15&&drive>0)first=true
+  if(done>0&&done<total&&n>=(transport?15:20)){continuous=0;credit+=n}
+  let label=(manual?'Pause saisie':'Pause proposée')+' · '+clock(now)+' – '+clock(now+n)+' · '+n+' min · '+why+' · '+kind+(i>=0?(kind==='Route'?' '+(i+1)+' → '+(i+2):' à l’étape '+(i+2)):'')
+  if(short)label+=' · trop courte pour être créditée'
+  else if(pl&&before&&drive)label+=' · conduite cumulée conservée'
+  events.push({i,label,manual});now+=n;breaks+=n
+ }
+ for(let k=0;k<work.length;k++){
+  const {kind,n,i}=work[k],road=kind==='Route'
+  if(kind==='Pause'){rest(n,'Arrêt prévu',i,kind,true);schedule[i].end=now;continue}
+  for(let m=0;m<n;m++){
+   let dueDrive=pl&&drive>=270
+   let need=target-credit
+   let imminent=work[k+1]?.kind==="Pause"&&work[k+1].n>=(transport?15:20)&&continuous+n-m<=360&&done+n-m<total&&credit+work[k+1].n>=target
+   let dueWork=(transport&&continuous>=360)||(!imminent&&need>0&&done>=345&&continuous>=15)
+   let splitNow=pl&&split&&!first&&drive>=135&&remainingDrive+drive>=270&&road&&!imminent
+   if(dueDrive)rest(first?30:45,'4 h 30 de conduite',i,kind)
+   else if(dueWork){
+    let duration=transport?Math.max(15,need):20
+    if(pl&&drive>0&&drive+remainingDrive>=270)duration=first?Math.max(duration,30):45
+    rest(duration,'Temps de travail',i,kind)
+   }else if(splitNow)rest(15,'Première fraction de conduite',i,kind)
+   if(road){drive++;remainingDrive--}
+   continuous++;done++;now++
+  }
+  if(road)schedule[i]={arrival:now,end:now}
+  else if(i>=0)schedule[i].end=now
+ }
+ return {events,now,breaks,total,schedule,drive,credit,target,continuous}
+}
+
+const defaults={prep:'0',regime:'transport',strategy:'one',rse:'auto'}
+function settings(){return Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value]))}
+function enabled(){return $('rse').value==='yes'||($('rse').value==='auto'&&$('vehicle').value!=='vl')}
+function captions(){
+ $('vtitle').textContent='Véhicule · '+$('vehicle').selectedOptions[0].text
+ $('ptitle').textContent='Pauses · '+($('regime').value==='transport'?'transport':'général')+(enabled()?($('strategy').value==='split'?' · 15 + 30 min':' · 45 min'):' · travail seul')
+}
+for(let k of Object.keys(defaults))$(k).oninput=()=>{captions();refresh()}
+function show(){let times=[],nodes=[];
+
+ const caps=limits(),max=Number($('speed').value)||130
+ let total=0,dist=0
+ $('legs').replaceChildren()
+ legs.forEach((l,i)=>{
+ let offset=0,extra=0,rows=[]
+ function add(j,kind){let seconds=l.annotation.duration[j];extra+=Math.max(0,l.annotation.distance[j]*3.6/Math.min(max,caps[kind])-seconds)}
+ for(let step of l.steps){
+ let count=Math.max(0,step.geometry.coordinates.length-1)
+ if(!count)continue
+ let motorway=step.intersections?.some(x=>x.classes?.includes('motorway'))||/^A\s*\d+/i.test(step.ref||'')
+ let kind=Number(step.mode)||(motorway?2:0)
+ for(let k=0;k<count&&offset<l.annotation.distance.length;k++)add(offset++,kind)
+ rows.push([step,kind])
+ }
+ while(offset<l.annotation.distance.length)add(offset++,0)
+ let t=Math.ceil((l.duration+extra)/60)*60;total+=t;dist+=l.distance
+ let stop=stops[i+1],minutes=+stop.minutes||0
+ times.push(t/60)
+ let b=button($('legs'),(i+1)+' → '+(i+2)+'   ·   '+km(l.distance)+'   ·   '+time(t)+'   ↗',()=>{selected=i;fit();$('panel').scrollIntoView({block:'start'})},'leg')
+ b.style.setProperty('--c',colors[i%4])
+ let p=document.createElement('p');p.className='address';p.textContent=stops[i].label+' → '+stops[i+1].label;$('legs').append(p)
+ let eta=document.createElement('div');eta.className='eta';$('legs').append(eta);nodes.push(eta)
+  let details=document.createElement('details');details.innerHTML='<summary>Routes et vitesses estimées</summary>'
+ details.open=!!l.open;details.ontoggle=()=>l.open=details.open
+ for(let [step,kind] of rows){
+ let label=document.createElement('label')
+ label.textContent=([step.ref,step.name].filter(Boolean).join(' ')||'Voie sans nom')+' · '+km(step.distance)+' · plafond '+Math.min(max,caps[kind])+' km/h'
+ let sel=document.createElement('select')
+ types.forEach((name,j)=>sel.add(new Option(name,j)));sel.value=step.mode||0
+ sel.onchange=()=>{invalidate(false);step.mode=+sel.value;l.open=true;let y=window.scrollY;show();window.scrollTo(0,y)}
+ label.append(sel);details.append(label)
+ }
+ $('legs').append(details)
+ })
+ $('total').innerHTML='<div class="metric-main"><strong>'+time(total)+'</strong><strong>'+km(dist)+'</strong></div><p class="hint">Les applis recalculent leur parcours sans le profil camion. Vérifie les étapes dans Maps. Waze part de ta position actuelle.</p>'
+ let prep=Math.min(1440,Math.max(0,Math.round(+$('prep').value)))
+ let result=simulate(times,stops,begin(),prep,enabled(),$('regime').value==='transport',$('strategy').value==='split')
+ let {events,now,breaks,schedule}=result
+ $('plan').hidden=false
+ $('summary').innerHTML='<div><span>Conduite</span><b>'+time(total)+'</b></div><div><span>Travail avec conduite</span><b>'+time(result.total*60)+'</b></div><div><span>Pauses incluses</span><b>'+time(breaks*60)+'</b></div><div><span>Fin estimée</span><b>'+clock(now)+'</b></div>'
+ if(enabled()&&result.drive>=270){let alert=document.createElement('p');alert.className='pauseCard';alert.textContent='4 h 30 atteintes en fin de tournée. Commence ton repos ou complète la pause de conduite avant toute autre activité.';$('total').append(alert)}
+ $('next').textContent=events[0]?.label||'Aucune pause prévue sur cette tournée'
+ let head=document.createElement('p');head.className='planText hint';head.textContent='Service à '+clock(begin())+' · Préparation '+prep+' min · Pauses '+breaks+' min · Fin '+clock(now);$('total').append(head)
+ legs.forEach((l,i)=>{
+ let x=schedule[i],s=stops[i+1];l.schedule='Arrivée '+clock(x.arrival)+(x.end>x.arrival?' · Fin '+clock(x.end):'')
+ nodes[i].textContent=l.schedule+' · '+(s.type||'Livraison')+' '+(s.minutes||0)+' min'+(s.note?' · '+s.note:'')
+ })
+ for(let e of events){let p=document.createElement('div');p.className='pauseCard'+(e.manual?' manual':'');p.textContent=e.label
+ if(e.i<0)$('total').append(p);else nodes[e.i].before(p)}
+ window.dayPlan=result
+
+}
+$('vehicle').onchange=()=>{invalidate(false);$('speed').value='auto';profile()}
+$('speed').onchange=()=>{invalidate(false);profile()}
+profile()
+$('go').onclick=async()=>{
+ let missing=stops.find(s=>!s.p)
+ if(missing){missing.search();$('msg').textContent='Choisis le lieu proposé pour l’étape '+(stops.indexOf(missing)+1)+', puis relance le calcul.';return}
+ reset();let id=revision;$('msg').textContent='Calcul en cours…'
+ try{
+ let data=await get('https://router.project-osrm.org/route/v1/driving/'+stops.map(s=>s.p.join(',')).join(';')+'?steps=true&geometries=geojson&overview=false&annotations=distance,duration')
+ if(id!==revision)return
+ legs=data.routes[0].legs.map(l=>({...l,points:l.steps.flatMap(s=>s.geometry.coordinates)}))
+ show();fit();$('msg').textContent='';$('panel').scrollIntoView({block:'start',behavior:'smooth'})
+ }catch{if(id===revision){reset();$('msg').textContent='Trajet indisponible. Vérifie les points sur la carte et réessaie.'}}
+}
+render();fit()
+try{let db=read(),last=db.items.find(x=>x.id===db.last)||db.items[0]||JSON.parse(localStorage.getItem('trajetpro'))
+ if(last){apply(last,last.id);notify('Dernière tournée restaurée · '+$('name').value)}
+}catch{notify('Stockage local indisponible. Utilise Exporter pour conserver la tournée.',true)}
+</script></body></html>
