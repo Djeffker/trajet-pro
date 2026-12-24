@@ -38,14 +38,28 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 #raz{color:var(--danger);padding:6px 9px;border:1px solid var(--rule);white-space:nowrap;font-size:13px;background:var(--paper)}#raz .icon{width:16px;height:16px}.hero .nameRow{flex:1 1 140px;min-width:0}.hero .stats:not(:empty){width:100%;flex-basis:100%}.hero .stats:empty{display:none}@media(max-width:500px){.hero .nameRow input{font-size:21px}.hero{gap:7px}.hero .nameRow{gap:0}#raz{padding:5px 7px}} .mapsChoice{padding:14px 0;border-top:1px solid var(--rule)}.mapsChoice select{margin:6px 0}.mapsChoice p{margin:0}#links .mapLaunch{display:flex;width:100%;margin:12px 0;padding:13px;font-size:15px;text-align:center;background:var(--action);color:white}.baseLayers{position:absolute;top:12px;left:12px;display:flex;gap:2px;background:var(--paper);padding:3px;border-radius:8px;box-shadow:0 1px 6px #0004}
 .baseLayers button{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600;min-height:40px;padding:0 13px;border-radius:5px}
 .baseLayers button[aria-pressed=true]{background:var(--action);color:white}
+.sectionHead{flex-wrap:wrap}.sectionHead .tools{flex-wrap:wrap}
+#orderBox{width:min(540px,96vw);max-height:92dvh;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:14px}
+#orderBox[open]{display:flex;flex-direction:column;gap:10px}
+#orderBox::backdrop{background:#0b152683}
+#orderBox h2,#orderHint{margin:0}
+#orderRows{overflow:auto;overscroll-behavior:contain}
+.orderRow{display:flex;align-items:center;min-height:62px;background:var(--paper);border-top:1px solid var(--rule);font-size:14px;font-weight:600;user-select:none;-webkit-user-select:none}
+.orderRow>div{flex:1;min-width:0;padding:7px 4px;overflow-wrap:anywhere}
+.orderRow small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+.orderRow button,.grip{display:grid;place-items:center;flex:0 0 42px;height:46px;color:var(--accent);font:500 23px system-ui;padding:0}
+.orderRow button:disabled{opacity:.22}
+.grip{cursor:grab;touch-action:none;-webkit-touch-callout:none;color:var(--muted);font-size:26px}
+.movingRow{opacity:.25}.floatingRow{position:fixed;z-index:2;pointer-events:none;box-shadow:0 3px 14px #0003;border-radius:6px;opacity:.92}
+.beforeRow{box-shadow:inset 0 3px var(--accent)}.afterRow{box-shadow:inset 0 -3px var(--accent)}
 </style></head><body><main class="app"><header class="mast"><div class="top">
 <div id="returnBar" hidden><button class="button" aria-label="Retour" id="returnView">Retour</button></div>
-<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.4.0</small></div>
+<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.5.0</small></div>
 <nav class="dock" aria-label="Navigation principale"><button id="editor" class="current"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Étapes</button><button id="toMap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Carte</button><button id="plan"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>Planning</button><button id="gps"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Liens GPS</button></nav>
 <button id="save" class="button">Enregistrer</button><button id="library" aria-label="Mes tournées" title="Mes tournées"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 5h7l2 3h9v12H3z"/></svg><span>Mes tournées</span></button><button id="options" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="workspace"><p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
 <div id="notice" role="status"></div>
-<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.4.0</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
+<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.5.0</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
 <label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>
@@ -76,7 +90,7 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 <p class="hint" id="pickerHelp"></p></dialog>
 <section class="hero"><div class="nameRow"><input aria-label="Nom de la tournée" id="name" maxlength="80" value="Ma tournée"><label for="name" title="Renommer la tournée"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z"/></svg></label></div><button id="raz" type="button" aria-label="Remettre à zéro la tournée en cours"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>RAZ tournée</button><div class="stats" id="summary"></div><div id="next"></div></section><section class="panel" id="sharebox" hidden><div class="top"><h3>Feuille de route</h3><button class="button ghost small" id="closeGPS">Retour</button></div><div id="gpsEmpty" class="emptyView" hidden><p>Choisis les adresses de départ et de livraison pour ouvrir les liens Waze et Google Maps.</p><button class="button" id="completeStops">Compléter les étapes</button></div><div id="gpsContent"><div class="mapsChoice"><label for="mapsQuick">Itinéraire Google Maps</label><select id="mapsQuick"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsQuickHint"></p></div><div class="hint">Partage les liens dans un message à toi-même ou conserve la fiche HTML dans tes téléchargements. Waze et Maps recalculent sans le profil camion. Les notes sont incluses.</div><div class="tools"><button class="button small" id="send">Partager</button><button class="button ghost small" id="copy">Copier les liens</button><button class="button ghost small" id="sheet">Fiche HTML</button></div><p id="feedback" role="status"></p><textarea id="plain" hidden readonly></textarea><div id="links"></div></div></section>
 <div class="layout"><section id="editPage" class="panel left"><div id="departure"><div class="shift"><label>Début de service<input id="start" type="time" required step="60" value="07:00"></label><label>Préparation (min)<input id="prep" type="number" inputmode="numeric" min="0" max="1440" value="0"></label><label>Heure de départ<input id="leaveAt" type="time" required step="60" value="07:00"></label><p class="hint" id="timeHelp">Chargement, sanglage et contrôles avant départ.</p></div>
-<button id="quickVehicle" aria-label="Modifier le véhicule et les pauses"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span id="profileText"></span></button><div class="sectionHead"><h2 class="title">Étapes</h2><div class="tools"><button id="insertStart" class="small"></button><button id="undoOrder" class="small" hidden>Annuler</button></div></div><div id="orderInfo" role="status"></div></div><div id="stops"></div>
+<button id="quickVehicle" aria-label="Modifier le véhicule et les pauses"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span id="profileText"></span></button><div class="sectionHead"><h2 class="title">Étapes</h2><div class="tools"><button id="sortStops" class="small" aria-haspopup="dialog">Réorganiser</button><button id="insertStart" class="small"></button><button id="undoOrder" class="small" hidden>Annuler</button></div></div><div id="orderInfo" role="status"></div></div><dialog id="orderBox" aria-labelledby="orderTitle"><h2 id="orderTitle">Ordre des étapes</h2><p class="hint" id="orderHint" role="status"></p><div id="orderRows"></div><div class="top"><button class="button ghost" id="cancelOrder" autofocus>Annuler</button><button class="button" id="applyOrder">Appliquer</button></div></dialog><div id="stops"></div>
 <div class="tools addRow"><button class="button secondary small" id="add">+ Ajouter un client</button><button class="button ghost small" id="back">Retour au départ</button></div><div class="divider"></div>
 <button class="button calc" id="go">Calculer la tournée</button><div id="msg" role="status"></div><details><summary>Limites du calcul routier</summary><div class="disclaimer">Estimation sur itinéraire routier général sans filtre de tonnage. Le calcul utilise les indications d’autoroute disponibles et un plafond par défaut ailleurs. Les zones urbaines, routes prioritaires et chaussées séparées ne sont pas identifiées automatiquement. Ajuste les routes dans le détail du trajet.</div></details></section>
 <section class="panel right" id="panel" hidden><div class="maphead"><strong>Carte de la tournée</strong><small>Écarte deux doigts pour zoomer</small><div class="tools"><button class="button ghost small" id="fit">Tout voir</button><button class="button secondary small" id="big">Agrandir</button></div></div>
@@ -342,7 +356,115 @@ $('insertStart').onclick=()=>{
 }
 function interventionLabel(s){return s.type==='Chargement'?'Chargement/Déchargement':(s.type||'Livraison')}
 function delivery(s){return typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)?s.date.split('-').reverse().join('/') : ''}
+const orderBox=$('orderBox'),rows=$('orderRows')
+let draft=[],cancelDrag=null
+function shiftDestination(list,from,to){
+ if(from<1||to<1||from>=list.length||to>=list.length||from===to)return false
+ list.splice(to,0,list.splice(from,1)[0])
+ return true
+}
+function moveDraft(from,to,focusClass){
+ if(!shiftDestination(draft,from,to))return
+ paintOrder()
+ const row=rows.children[to]
+ const control=row.querySelector(focusClass)
+ ;(control.disabled?row.querySelector('button:not(:disabled)'):control).focus({preventScroll:true})
+ row.scrollIntoView({block:'nearest'})
+ $('orderHint').textContent='Étape '+(from+1)+' déplacée en position '+(to+1)+'.'
+}
+function startDrag(e,i,row){
+ if(cancelDrag||!e.isPrimary||e.button!==0)return
+ e.preventDefault()
+ const grip=e.currentTarget,ptr=e.pointerId
+ grip.setPointerCapture(ptr)
+ let y=e.clientY,to=i,frame
+ const ghost=row.cloneNode(true),rect=row.getBoundingClientRect(),offset=y-rect.top
+ ghost.classList.add('floatingRow');ghost.setAttribute('aria-hidden','true');ghost.inert=true
+ Object.assign(ghost.style,{width:rect.width+'px',left:rect.left+'px'})
+ orderBox.append(ghost);row.classList.add('movingRow')
+ function position(){
+  const bounds=rows.getBoundingClientRect()
+  ghost.style.top=Math.max(bounds.top,Math.min(bounds.bottom-rect.height,y-offset))+'px'
+  const all=rows.children
+  all[to].classList.remove('beforeRow','afterRow')
+  to=1
+  for(let j=2;j<all.length;j++)if(y>=all[j].getBoundingClientRect().top)to=j
+  if(to!==i)all[to].classList.add(to<i?'beforeRow':'afterRow')
+ }
+ function tick(){
+  const b=rows.getBoundingClientRect()
+  const speed=Math.max(-12,Math.min(12,(y<b.top+38?y-b.top-38:y>b.bottom-38?y-b.bottom+38:0)/3))
+  if(speed){rows.scrollTop+=speed;position()}
+  frame=requestAnimationFrame(tick)
+ }
+ function end(ev){
+  if(ev&&ev.pointerId!==ptr)return
+  cancelAnimationFrame(frame)
+  grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null
+  if(grip.hasPointerCapture(ptr))grip.releasePointerCapture(ptr)
+  ghost.remove();row.classList.remove('movingRow')
+  rows.children[to].classList.remove('beforeRow','afterRow')
+  cancelDrag=null
+  if(ev?.type==='pointerup')moveDraft(i,to,'.grip')
+ }
+ cancelDrag=end
+ grip.onpointermove=ev=>{if(ev.pointerId===ptr){y=ev.clientY;position()}}
+ grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=end
+ position();tick()
+}
+function paintOrder(){
+ const top=rows.scrollTop
+ rows.replaceChildren()
+ draft.forEach((s,i)=>{
+  const row=document.createElement('div'),label=document.createElement('div'),detail=document.createElement('small')
+  row.className='orderRow'
+  const name=s.label?.trim()||'Adresse à saisir'
+  label.textContent=(i+1)+'. '+name
+  detail.textContent=i?interventionLabel(s)+' · '+(s.minutes||0)+' min'+(s.rest?' · Pause '+s.rest+' min':''):'Départ fixe'
+  label.append(detail)
+  if(i){
+   const grip=document.createElement('span')
+   grip.className='grip';grip.textContent='⠿';grip.setAttribute('aria-hidden','true')
+   grip.onpointerdown=e=>startDrag(e,i,row)
+   row.append(grip,label)
+   for(const [delta,text,cls,action] of [[-1,'↑','up','Monter'],[1,'↓','down','Descendre']]){
+    const b=button(row,text,()=>moveDraft(i,i+delta,'.'+cls),cls)
+    b.disabled=i+delta<1||i+delta>=draft.length
+    b.setAttribute('aria-label',action+' l’étape '+(i+1)+' · '+name)
+   }
+  }else row.append(label)
+  rows.append(row)
+ })
+ rows.scrollTop=top
+ $('applyOrder').disabled=draft.every((s,i)=>s===stops[i])
+}
+$('sortStops').onclick=()=>{
+ draft=stops.slice()
+ $('orderHint').textContent='Fais glisser la poignée ⠿ ou utilise les flèches.'
+ paintOrder();orderBox.showModal();rows.scrollTop=0
+ enter(()=>orderBox.close(),()=>orderBox.open)
+}
+orderBox.onclose=()=>{cancelDrag?.();updateReturn()}
+$('cancelOrder').onclick=()=>orderBox.close()
+$('applyOrder').onclick=async()=>{
+ if(cancelDrag)return
+ orderBox.close()
+ rememberOrder();stops=draft.slice();reset();render()
+ const info=$('orderInfo'),ready=stops.every(s=>s.p)
+ if(!ready||!navigator.onLine||!$('start').value){
+  info.textContent='Ordre modifié. '+(!ready?'Complète les adresses.':!navigator.onLine?'Recalcule la tournée une fois en ligne.':'Indique le début de service.')
+  return
+ }
+ info.textContent='Ordre modifié · Recalcul en cours…'
+ const pending=calculate(null),id=revision
+ await pending
+ if(id===revision){
+  info.textContent=legs.length?'Ordre modifié · Tournée recalculée.':'Ordre modifié · Calcul indisponible. Relance le calcul.'
+  if(page==='toMap')fit()
+ }
+}
 function render(expand=-1){
+ $('sortStops').hidden=stops.length<3
  departureTime();$('orderInfo').textContent=''
  $('insertStart').textContent=stops[0].p||stops[0].label?.trim()?'+ Nouveau départ':''
  $('stops').replaceChildren()
@@ -861,7 +983,7 @@ async function calculate(target){
  let data=await get('https://router.project-osrm.org/route/v1/driving/'+stops.map(s=>s.p.join(',')).join(';')+'?steps=true&geometries=geojson&overview=false&annotations=distance,duration')
  if(id!==revision)return
  legs=data.routes[0].legs.map(l=>({...l,steps:l.steps.map(step=>({...step,mode:0})),points:l.steps.flatMap(s=>s.geometry.coordinates)}))
- show();$('msg').textContent='';switchPage(target)
+ show();$('msg').textContent='';if(target)switchPage(target)
  }catch{if(id===revision){reset();$('msg').textContent='Trajet indisponible. Vérifie les points sur la carte et réessaie.'}}
 }
 pageView('editor');render();fit()
