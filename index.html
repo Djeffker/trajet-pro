@@ -52,73 +52,14 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:10px;l
 .grip{cursor:grab;touch-action:none;-webkit-touch-callout:none;color:var(--muted);font-size:26px}
 .movingRow{opacity:.25}.floatingRow{position:fixed;z-index:2;pointer-events:none;box-shadow:0 3px 14px #0003;border-radius:6px;opacity:.92}
 .beforeRow{box-shadow:inset 0 3px var(--accent)}.afterRow{box-shadow:inset 0 -3px var(--accent)}
-/* ===== Finition visuelle 8.6.0 ===== */
-:root{--shadow-sm:0 1px 2px rgba(16,24,40,.06);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 20px rgba(16,24,40,.07);--radius-lg:14px;--radius-md:10px;--ring:0 0 0 3px rgba(24,74,205,.18)}
-.night{--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--ring:0 0 0 3px rgba(155,187,255,.25)}
-body{background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
-h2{font-size:20px;letter-spacing:-.5px}
-/* Barre supérieure */
-.mast{background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--rule),0 2px 12px rgba(16,24,40,.04)}
-.brand img{box-shadow:0 2px 8px rgba(24,74,205,.25)}
-.brand h1{font-weight:700;letter-spacing:-.6px}
-.brand small{background:var(--wash);color:var(--accent);border-radius:999px;padding:2px 7px;font-size:11px;font-weight:600}
-.dock button{border-radius:9px;transition:background .15s,color .15s}
-.dock button.current,.dock button:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
-/* Boutons */
-.button{box-shadow:0 1px 2px rgba(24,74,205,.25),inset 0 1px 0 rgba(255,255,255,.12);transition:filter .15s,box-shadow .15s,transform .05s;border-radius:var(--radius-md)}
-.button:hover{filter:brightness(1.06)}
-.button:active{transform:translateY(1px)}
-.button.secondary{box-shadow:none;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
-button,a.button{border-radius:var(--radius-md)}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-/* Champs */
-input,textarea,select{border-color:color-mix(in srgb,var(--rule) 85%,var(--muted));border-radius:var(--radius-md);transition:border-color .15s,box-shadow .15s}
-input:hover,select:hover,textarea:hover{border-color:var(--muted)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
-label{letter-spacing:.01em}
-/* Titres de section et étiquettes */
-.sectionHead,.pageHeading{letter-spacing:-.2px}
-.left>details summary,.profile summary,#vtitle{font-weight:650}
-/* Étapes */
-.stop>input{border-radius:var(--radius-md)}
-.stop-label{font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:11px;color:var(--accent)}
-#stops summary:before{box-shadow:0 2px 6px rgba(24,74,205,.25)}
-.leg{border-radius:var(--radius-md);margin-top:12px;box-shadow:var(--shadow-sm);overflow:hidden}
-.jobSummary{font-weight:600}
-/* Cartes et panneaux (bureau) */
-@media (min-width:951px){
- .panel,#manage,#settings{border-radius:var(--radius-lg);border:1px solid var(--rule);box-shadow:var(--shadow-md);overflow:hidden}
- .layout{gap:24px}
- .right{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
- .right .maphead,.right .mapfoot{background:var(--paper)}
- .shift{background:var(--soft);border-radius:0}
- .hero #name,.nameRow input{letter-spacing:-1.2px}
- .stats{background:var(--soft);border:1px solid var(--rule);border-radius:var(--radius-md);padding:14px 16px;margin-top:4px}
- .stats>div{border-left:0;padding-left:0}
- .stats>div+div{border-left:1px solid var(--rule);padding-left:16px}
- .workspace{padding-bottom:64px}
-}
-.stats b{font-weight:680;font-variant-numeric:tabular-nums}
-.metric-main strong{font-weight:700}
-#notice:not(:empty),#msg:not(:empty){border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
-#notice.error{background:color-mix(in srgb,var(--danger) 10%,var(--paper))}
-/* Carte */
-.map-wrap{border-radius:0}
-.controls button,.controls{box-shadow:var(--shadow-sm)}
-/* Panneau Réglages */
-#settings .top h2{font-weight:700}
-.appVersion{border-radius:var(--radius-md)}
-/* Mode sombre : plus de relief, moins de contraste brut */
-.night .panel,.night #manage,.night #settings,.night .right{box-shadow:var(--shadow-md)}
-.night .stats{background:var(--soft)}
 </style></head><body><main class="app"><header class="mast"><div class="top">
 <div id="returnBar" hidden><button class="button" aria-label="Retour" id="returnView">Retour</button></div>
-<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.6.0</small></div>
+<div class="brand"><img alt="" src="./icon-192.png"><h1>Trajet Pro</h1><small>8.5.0</small></div>
 <nav class="dock" aria-label="Navigation principale"><button id="editor" class="current"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Étapes</button><button id="toMap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Carte</button><button id="plan"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>Planning</button><button id="gps"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Liens GPS</button></nav>
 <button id="save" class="button">Enregistrer</button><button id="library" aria-label="Mes tournées" title="Mes tournées"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 5h7l2 3h9v12H3z"/></svg><span>Mes tournées</span></button><button id="options" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <div class="workspace"><p id="offline" hidden>Tu peux consulter les tournées enregistrées et leur tracé. Les recherches, les nouveaux calculs et le fond de carte nécessitent une connexion.</p>
 <div id="notice" role="status"></div>
-<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.6.0</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
+<section class="panel" id="settings" hidden><div class="top"><h2>Réglages</h2><button class="button ghost small" id="closePrefs">Fermer</button></div><div id="appbar"><label for="theme">Apparence</label><select id="theme" aria-label="Apparence"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div><div class="mapsChoice"><label for="mapsSetting">Itinéraire Google Maps</label><select id="mapsSetting"><option value="full">Complet · jusqu’à 11 points</option><option value="mobile">Compatibilité mobile · 5 points</option><option value="individual">Individuel · par destination</option></select><p class="hint" id="mapsSettingHint"></p></div><div class="appVersion"><strong>Application · Trajet Pro 8.5.0</strong><small id="connection" role="status"></small><button class="button secondary" id="install">Installer</button><button class="button" id="update" hidden>Installer la nouvelle version</button><small id="updateHelp" hidden>Recharge l’application. Enregistre d’abord tes modifications avec « Enregistrer ».</small></div>
 <p id="installHelp" hidden>Dans Chrome, ouvre le menu ⋮ puis choisis « Ajouter à l’écran d’accueil » ou « Installer ». Si tu utilises le fichier téléchargé, ouvre d’abord le site GitHub Pages.</p>
 <details class="fold"><summary id="vtitle">Véhicule</summary><div class="profile"><label for="vehicle">Véhicule · France</label><select id="vehicle"><option value="vl">Véhicule léger ≤ 3,5 t</option><option value="pl1">Camion de plus de 3,5 à 7,5 t</option><option value="pl2">Camion de plus de 7,5 à 12 t</option><option value="rigid" selected>Porteur de plus de 12 t</option><option value="semi">Articulé ou remorque &gt; 12 t</option></select>
 <label for="speed">Plafond personnel (km/h)</label><select id="speed"><option value="auto">Selon le profil</option></select><p class="hint" id="rules"></p>

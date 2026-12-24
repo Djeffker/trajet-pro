@@ -1,4 +1,4 @@
-const prefix='trajet-pro-shell-', cacheName=prefix+'8.6.0'
+const prefix='trajet-pro-shell-', cacheName=prefix+'8.5.0'
 const root=self.registration.scope, home=new URL('index.html',root).href
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
